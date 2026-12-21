@@ -1,12 +1,12 @@
-/* Option C — Bold and Editorial typography experiment.
-   Manrope remains the typeface; this stylesheet changes sizing and hierarchy only.
-   The base Option A files on main remain unchanged. */
-body{font-size:15px}
-.announcement{font-size:12px}
+/* Option C — Bold and Editorial typography + visual polish.
+   Manrope remains the typeface. The base Option A files on main remain unchanged. */
+body{font-size:15px;background:#fff}
+.announcement{font-size:12px;background:#0d1945}
 .search input{font-size:14px}
 .icon-button span{font-size:13px}
 .desktop-nav{font-size:13px}
 .secure-note{font-size:12px}
+.hero{background:linear-gradient(112deg,#102b70 0%,#1c469b 57%,#3265bd 100%)}
 .hero h1{font-size:56px;line-height:1.06;letter-spacing:-.06em}
 .hero-copy>p{font-size:16px;line-height:1.7}
 .button{font-size:13px}
@@ -19,15 +19,25 @@ body{font-size:15px}
 .text-link{font-size:12px}
 .category-card b{font-size:13px}
 .category-card small{font-size:10px}
+.category-card{box-shadow:0 5px 18px rgba(20,42,92,.045)}
+.category-card:hover,.category-card.selected{border-color:#8da6df;box-shadow:0 9px 24px rgba(23,58,138,.12)}
 .products-heading p{font-size:12px}
 .filter-chip,.sort-button{font-size:11px}
+.filter-chip.active{background:#e8efff;border-color:#cbd8fa}
 .product-category{font-size:9px}
 .product-info h3{font-size:14px}
-.product-meta b{font-size:16px}
-.product-meta span{font-size:11px}
-.add-button{font-size:11px}
+.product-meta b{font-size:16px;color:#142b68}
+.add-button{font-size:11px;background:#f0f4ff;border-color:#d5def4}
+.add-button:hover{background:var(--blue);color:#fff}
+.product-card{box-shadow:0 4px 16px rgba(20,42,92,.035)}
+.product-card:hover{box-shadow:0 14px 30px rgba(20,42,92,.12)}
+.product-badge{background:#fff;border:1px solid rgba(23,58,138,.08)}
+.paylater-banner{background:linear-gradient(112deg,#eef2ff 0%,#f7f1ea 100%)}
 .paylater-copy h2{font-size:34px;line-height:1.16}
 .paylater-copy p{font-size:12px}
+.paylater-mark{color:#dce5fa}
+.pay-orb{background:#dce6ff}
+.pay-card{background:linear-gradient(135deg,#12347e,#3769c5)}
 .footer-main p,.footer-main a{font-size:11px}
 .footer-main>div:not(:first-child)>b{font-size:12px}
 .footer-note{font-size:23px}
@@ -38,6 +48,7 @@ body{font-size:15px}
  .product-info h3{font-size:13px}
 }
 @media(max-width:650px){
+ body{padding-bottom:94px}
  .hero h1{font-size:43px;line-height:1.08}
  .hero-copy>p{font-size:13px;line-height:1.65}
  .hero-proof{font-size:9px}
@@ -50,4 +61,64 @@ body{font-size:15px}
  .paylater-copy h2{font-size:27px}
  .paylater-copy p{font-size:10px}
  .footer-main p,.footer-main a{font-size:9px}
+
+ /* Floating, high-contrast mobile dock: clearly separated from page content. */
+ .mobile-nav{
+   display:flex;
+   position:fixed;
+   z-index:20;
+   left:12px;
+   right:12px;
+   bottom:calc(10px + env(safe-area-inset-bottom));
+   height:72px;
+   padding:7px 8px;
+   border:1px solid rgba(23,58,138,.12);
+   border-radius:22px;
+   background:rgba(255,255,255,.97);
+   box-shadow:0 10px 34px rgba(12,29,72,.19),0 2px 8px rgba(12,29,72,.08);
+   backdrop-filter:blur(16px);
+   -webkit-backdrop-filter:blur(16px);
+   justify-content:space-around;
+   align-items:center;
+ }
+ .mobile-nav a{
+   flex:1;
+   min-width:0;
+   height:56px;
+   display:flex;
+   flex-direction:column;
+   justify-content:center;
+   align-items:center;
+   gap:3px;
+   border-radius:15px;
+   color:#69758d;
+   font-size:9px;
+   font-weight:700;
+   transition:background .18s ease,color .18s ease;
+ }
+ .mobile-nav a>span{font-size:21px;line-height:23px;position:relative}
+ .mobile-nav a.current{
+   color:#173a8a;
+   background:#edf2ff;
+ }
+ .mobile-nav a.current:after{
+   content:"";
+   position:absolute;
+   bottom:7px;
+   width:15px;
+   height:3px;
+   border-radius:4px;
+   background:#f58220;
+ }
+ #mobile-cart-count{
+   position:absolute;
+   width:7px;
+   height:7px;
+   background:#f58220;
+   border:1px solid #fff;
+   border-radius:50%;
+   right:-5px;
+   top:0;
+ }
+ .toast{bottom:96px;font-size:10px}
 }
