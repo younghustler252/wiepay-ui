@@ -152,3 +152,38 @@ body{font-size:15px;background:#fff}
 
 /* Typography trial: Plus Jakarta Sans. Manrope remains the documented brand typeface until a final choice is approved. */
 body,button,input{font-family:"Plus Jakarta Sans",Manrope,Arial,sans-serif}
+
+
+/* Inter typography trial + tighter promotional hero proportions. */
+body,button,input{font-family:Inter,Manrope,Arial,sans-serif}
+.hero{height:320px}
+.hero-copy{padding-top:32px}
+.hero h1{font-size:48px;margin-top:14px;margin-bottom:10px}
+.hero-art{right:5%}
+.hero-photo{width:250px;height:250px}
+.hero-orbit{width:350px;height:350px}
+.orbit-two{width:420px;height:420px}
+.paylater-banner{min-height:210px;margin-top:44px;margin-bottom:44px;padding-top:28px;padding-bottom:28px}
+@media(max-width:900px){
+ .hero{height:315px}
+ .hero-copy{padding-top:28px}
+ .hero h1{font-size:44px}
+ .hero-photo{width:220px;height:220px}
+}
+@media(max-width:650px){
+ .hero{height:340px}
+ .hero-copy{padding-top:22px}
+ .hero h1{font-size:36px;margin-top:11px;margin-bottom:8px}
+ .hero-copy>p{font-size:12px;line-height:1.5;max-width:280px}
+ .hero-actions{margin-top:13px}
+ .hero-proof{margin-top:11px}
+ .hero-art{height:145px}
+ .hero-photo{width:125px;height:125px;border-width:5px}
+ .hero-orbit{width:180px;height:180px}
+ .orbit-two{width:220px;height:220px}
+ .tag-top{top:4px}
+ .tag-bottom{bottom:7px}
+ .paylater-banner{min-height:295px;margin-top:30px;margin-bottom:30px;padding-top:22px;padding-bottom:22px}
+ .paylater-copy h2{font-size:23px}
+ .paylater-art{height:130px}
+}
