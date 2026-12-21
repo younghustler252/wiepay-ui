@@ -1,0 +1,49 @@
+/* Option B — Compact and Minimal typography experiment.
+   Manrope remains the typeface; this file changes sizing and hierarchy only.
+   Loaded after styles.css so the original Option A remains untouched on main. */
+body{font-size:13px}
+.announcement{font-size:10px}
+.search input{font-size:12px}
+.icon-button span{font-size:11px}
+.desktop-nav{font-size:11px}
+.secure-note{font-size:10px}
+.hero h1{font-size:42px;line-height:1.14;letter-spacing:-.045em}
+.hero-copy>p{font-size:13px;line-height:1.65}
+.button{font-size:11px}
+.hero-link{font-size:10px}
+.hero-proof{font-size:9px}
+.trust-row b{font-size:10px}
+.trust-row small{font-size:9px}
+.eyebrow{font-size:9px;letter-spacing:.11em}
+.section-heading h2{font-size:21px;letter-spacing:-.03em}
+.text-link{font-size:10px}
+.category-card b{font-size:11px}
+.category-card small{font-size:9px}
+.products-heading p{font-size:10px}
+.filter-chip,.sort-button{font-size:9px}
+.product-category{font-size:8px}
+.product-info h3{font-size:11px}
+.product-meta b{font-size:13px}
+.product-meta span{font-size:9px}
+.add-button{font-size:9px}
+.paylater-copy h2{font-size:25px;line-height:1.25}
+.paylater-copy p{font-size:10px}
+.footer-main p,.footer-main a{font-size:9px}
+.footer-main>div:not(:first-child)>b{font-size:10px}
+.footer-note{font-size:18px}
+.footer-note span{font-size:8px}
+@media(max-width:900px){.hero h1{font-size:38px}.section-heading h2{font-size:19px}}
+@media(max-width:650px){
+ .hero h1{font-size:34px;line-height:1.15}
+ .hero-copy>p{font-size:11px;line-height:1.6}
+ .hero-proof{font-size:8px}
+ .section-heading h2{font-size:18px}
+ .category-card b{font-size:10px}
+ .category-card small{font-size:8px}
+ .products-heading p{font-size:9px}
+ .product-info h3{font-size:10px}
+ .product-meta b{font-size:11px}
+ .paylater-copy h2{font-size:22px}
+ .paylater-copy p{font-size:9px}
+ .footer-main p,.footer-main a{font-size:9px}
+}
