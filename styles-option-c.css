@@ -1,0 +1,53 @@
+/* Option C — Bold and Editorial typography experiment.
+   Manrope remains the typeface; this stylesheet changes sizing and hierarchy only.
+   The base Option A files on main remain unchanged. */
+body{font-size:15px}
+.announcement{font-size:12px}
+.search input{font-size:14px}
+.icon-button span{font-size:13px}
+.desktop-nav{font-size:13px}
+.secure-note{font-size:12px}
+.hero h1{font-size:56px;line-height:1.06;letter-spacing:-.06em}
+.hero-copy>p{font-size:16px;line-height:1.7}
+.button{font-size:13px}
+.hero-link{font-size:12px}
+.hero-proof{font-size:11px}
+.trust-row b{font-size:12px}
+.trust-row small{font-size:11px}
+.eyebrow{font-size:10px;letter-spacing:.14em}
+.section-heading h2{font-size:29px;letter-spacing:-.045em}
+.text-link{font-size:12px}
+.category-card b{font-size:13px}
+.category-card small{font-size:10px}
+.products-heading p{font-size:12px}
+.filter-chip,.sort-button{font-size:11px}
+.product-category{font-size:9px}
+.product-info h3{font-size:14px}
+.product-meta b{font-size:16px}
+.product-meta span{font-size:11px}
+.add-button{font-size:11px}
+.paylater-copy h2{font-size:34px;line-height:1.16}
+.paylater-copy p{font-size:12px}
+.footer-main p,.footer-main a{font-size:11px}
+.footer-main>div:not(:first-child)>b{font-size:12px}
+.footer-note{font-size:23px}
+.footer-note span{font-size:10px}
+@media(max-width:900px){
+ .hero h1{font-size:48px}
+ .section-heading h2{font-size:25px}
+ .product-info h3{font-size:13px}
+}
+@media(max-width:650px){
+ .hero h1{font-size:43px;line-height:1.08}
+ .hero-copy>p{font-size:13px;line-height:1.65}
+ .hero-proof{font-size:9px}
+ .section-heading h2{font-size:22px}
+ .category-card b{font-size:11px}
+ .category-card small{font-size:9px}
+ .products-heading p{font-size:10px}
+ .product-info h3{font-size:11px}
+ .product-meta b{font-size:13px}
+ .paylater-copy h2{font-size:27px}
+ .paylater-copy p{font-size:10px}
+ .footer-main p,.footer-main a{font-size:9px}
+}
