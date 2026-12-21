@@ -4,35 +4,32 @@ A standalone customer-facing HTML/CSS/JavaScript prototype for exploring the Wie
 
 ## Current design direction
 
-**Selected typography experiment: Option C — Bold and Editorial.**
+**Selected prototype typeface: Inter.** The customer prototype uses Inter throughout, with Manrope as a fallback. This is a prototype decision; the official production typography documentation has not yet been updated.
 
-- Manrope remains the typeface throughout.
-- Option C uses a more expressive heading scale and clearer section hierarchy.
-- Product names and prices receive stronger emphasis.
-- The approved WiePay palette remains unchanged: royal blue, orange accents, deep navy and soft neutral surfaces.
-- Option A and Option B remain separate comparison branches; they have not been overwritten.
+- Bold and editorial typography hierarchy (Option C).
+- Approved WiePay palette: royal blue, orange accents, deep navy and soft neutral surfaces.
+- Reference-led styling: strongly rounded cards and controls, outlined icon treatments, and a fully pill-shaped floating mobile navigation dock.
+- Compact homepage hero and Pay Later promotional banner.
 
-## Scope
+## Current screens
 
-- Customer shopping homepage and responsive navigation
-- Brand direction: Manrope, royal blue, orange accents, soft neutral surfaces
-- Category selection and product filtering
-- Search, wishlist feedback, add-to-bag interactions
+- Customer shopping homepage
+- Product discovery/listing with category filters, search, sorting and wishlist interaction
+- Product detail with image thumbnails, colour and size selection, quantity controls, wishlist and add-to-bag feedback
+- Responsive customer navigation aligned to Home, Categories, Cart, Orders and Account
 - Pay Later promotional entry point
-- Mobile navigation aligned to the approved customer structure: Home, Categories, Cart, Orders, Account
 
 ## Run locally
 
-Open index.html in a modern browser. No build step or backend is required.
+Open index.html in a modern browser. No build step or backend is required. Product discovery is available from the homepage's Explore products links.
 
 ## Important boundaries
 
-- This repository is a visual and interaction reference only.
-- It is separate from the production wiepay repository.
+- This repository is a visual and interaction reference only, separate from the production wiepay repository.
 - No production PHP, authentication, checkout, BNPL eligibility, payment, or order logic is included.
-- Product listings and prices are illustrative sample content.
-- Customer product detail, cart, checkout, orders, account, and Pay Later application screens remain planned for subsequent prototype stages.
-- The prototype is not a production-ready or fully functional commerce application.
+- Product listings, prices, ratings, seller information and product attributes are illustrative sample content.
+- Cart, checkout, order history, account and Pay Later application screens are not implemented as functional workflows.
+- The prototype is not a production-ready commerce application.
 
 ## Brand asset
 
