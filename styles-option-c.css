@@ -1,5 +1,5 @@
 /* Option C — Bold and Editorial typography + visual polish.
-   Manrope remains the typeface. The base Option A files on main remain unchanged. */
+   Inter is the selected prototype typeface. Base Option A files on main remain unchanged. */
 body{font-size:15px;background:#fff}
 .announcement{font-size:12px;background:#0d1945}
 .search input{font-size:14px}
@@ -89,7 +89,7 @@ body{font-size:15px;background:#fff}
 }
 
 /* Reference-led refinement: rounded surfaces, crisp outlines, and a true floating dock.
-   Preserve WiePay's Manrope typeface and approved blue/orange/navy palette. */
+   Preserve the approved WiePay palette and selected Inter typeface. */
 .search{border-radius:999px;background:#f5f6f9;border-color:#eef0f4;height:50px}
 .search-icon{color:#18243a}
 .icon-button{width:44px;height:44px;justify-content:center;border:1px solid #e8ebf2;border-radius:50%;background:#fff}
@@ -150,8 +150,6 @@ body{font-size:15px;background:#fff}
 }
 
 
-/* Typography trial: Plus Jakarta Sans. Manrope remains the documented brand typeface until a final choice is approved. */
-body,button,input{font-family:"Plus Jakarta Sans",Manrope,Arial,sans-serif}
 
 
 /* Inter typography trial + tighter promotional hero proportions. */
