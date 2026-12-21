@@ -150,26 +150,5 @@ body{font-size:15px;background:#fff}
 }
 
 
-/* Typography trial: Suisse International first; provide a clear fallback until licensed font files are supplied. */
-body,button,input{font-family:"Suisse International","Suisse Intl",Manrope,Arial,sans-serif}
-.hero{height:360px}
-.hero-copy{padding-top:40px}
-.hero h1{font-size:52px}
-.paylater-banner{min-height:235px;margin-top:54px;margin-bottom:52px}
-@media(max-width:900px){
- .hero{height:350px}
- .hero-copy{padding-top:35px}
-}
-@media(max-width:650px){
- .hero{height:390px}
- .hero-copy{padding-top:25px}
- .hero h1{font-size:40px}
- .hero-art{height:175px}
- .hero-photo{width:145px;height:145px}
- .hero-orbit{width:205px;height:205px}
- .orbit-two{width:245px;height:245px}
- .tag-top{top:8px}
- .tag-bottom{bottom:12px}
- .paylater-banner{min-height:330px;margin-top:36px;margin-bottom:34px}
- .paylater-art{height:145px}
-}
+/* Typography trial: Plus Jakarta Sans. Manrope remains the documented brand typeface until a final choice is approved. */
+body,button,input{font-family:"Plus Jakarta Sans",Manrope,Arial,sans-serif}
