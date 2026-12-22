@@ -17,6 +17,8 @@ A standalone customer-facing HTML/CSS/JavaScript prototype for exploring the Wie
 - Product discovery/listing with category filters, search, sorting and wishlist interaction
 - Product detail with image thumbnails, colour and size selection, quantity controls, wishlist and add-to-bag interaction
 - Shopping bag with quantity adjustment, item removal and order summary
+- Customer account overview with editable profile details, saved delivery address, security preferences and wallet summary
+- Pay Later information and application journey with document-step preview and pending-review state
 - Customer order history with active/delivered/cancelled filters
 - Order detail and delivery tracking, including delivery acknowledgement and issue-reporting prototype states
 - Checkout with contact details, delivery address, online payment / eligibility-gated Pay Later selection, and a non-transactional order review
@@ -34,7 +36,7 @@ Open index.html in a modern browser. No build step or backend is required. Produ
 - No production PHP, authentication, checkout, BNPL eligibility, payment, or order logic is included.
 - Product listings, prices, ratings, seller information and product attributes are illustrative sample content.
 - Cart, checkout, order history and delivery interactions are local prototype demonstrations only; no real payment, eligibility check, fulfilment event, dispute submission, or order submission occurs.
-- Account and Pay Later application screens remain future prototype work.
+- Account profile edits, saved address, notification preference and Pay Later application status are local browser demonstrations only.
 - The prototype is not a production-ready commerce application.
 
 ## Brand asset
