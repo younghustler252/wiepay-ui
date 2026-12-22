@@ -19,10 +19,8 @@ A standalone customer-facing HTML/CSS/JavaScript prototype for exploring the Wie
 - Shopping bag with quantity adjustment, item removal and order summary
 - Customer account overview with editable profile details, saved delivery address, security preferences and wallet summary
 - Pay Later information and application journey with document-step preview and pending-review state
-- Customer order history with active/delivered/cancelled filters
-- Order detail and delivery tracking, including delivery acknowledgement and issue-reporting prototype states
+- Customer order history and order detail with delivery tracking, acknowledgement and issue-reporting prototype states
 - Checkout with contact details, delivery address, online payment / eligibility-gated Pay Later selection, and a non-transactional order review
-- Order history with filters, order detail, delivery timeline, and simulated delivery confirmation / issue reporting
 - Responsive customer navigation aligned to Home, Categories, Cart, Orders and Account
 - Pay Later promotional entry point
 
