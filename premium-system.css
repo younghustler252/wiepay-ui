@@ -1,135 +1,58 @@
-/* Warm accent exploration — independent visual branch.
-   Royal blue remains the anchor; WiePay orange becomes a deliberate action/highlight colour.
-   Warm ivory is a supporting neutral, not a replacement brand colour. */
+/* Restrained WiePay colour exploration.
+   Royal blue stays dominant. Orange is used only for small brand cues and emphasis. */
 :root{
-  --wp-orange:#F58220;
-  --wp-orange-deep:#D9670D;
-  --wp-orange-soft:#FFF0E2;
-  --wp-ivory:#FFF9F2;
-  --wp-sand:#F2E5D5;
-  --wp-ink:#202735;
-  --wp-muted:#687184;
-  --wp-line:#EDE6DE;
-  --wp-soft:#FFFCF8;
+  --wp-blue:#173A8A;--wp-navy:#101D4E;--wp-orange:#F58220;
+  --wp-ink:#172744;--wp-muted:#68758B;--wp-line:#E7EBF2;
+  --wp-soft:#F6F8FC;--wp-radius:22px;
 }
-
-/* Use the brand orange where people need to notice an action or active state. */
-.announcement{
-  background:linear-gradient(90deg,#173A8A 0%,#214A9A 74%,#D9670D 100%);
-}
-.announcement a{color:#FFE0C2}
-.announcement a i{color:#FFB36E}
-.hero{
-  background:
-    radial-gradient(circle at 83% 82%,rgba(245,130,32,.34),transparent 28%),
-    linear-gradient(112deg,#102B70 0%,#1C469B 58%,#2B5BAA 100%);
-}
+.announcement{background:#101D4E}
+.announcement a{color:#fff}
+.announcement a i{color:var(--wp-orange)}
+.hero{background:linear-gradient(112deg,#102b70 0%,#1c469b 57%,#3265bd 100%)}
 .hero .eyebrow i{background:var(--wp-orange)}
-.hero h1 em{color:#FFB36E}
-.hero .button-light{
-  background:var(--wp-orange);
-  color:#fff;
-  box-shadow:0 9px 22px rgba(217,103,13,.24);
-}
-.hero .button-light:hover{background:#E87316}
-.hero .button-light>span{background:rgba(255,255,255,.18)}
-.hero-link{color:#FFE0C2}
+.hero h1 em{color:#fff}
+.hero .button-light{background:#fff;color:var(--wp-blue);box-shadow:0 8px 22px rgba(8,25,67,.16)}
+.hero .button-light:hover{background:#f4f6fb}
+.hero .button-light>span{color:var(--wp-orange)}
 .hero-pagination b{background:var(--wp-orange)}
 .proof-icon{background:var(--wp-orange);color:#fff}
-.trust-icon{color:var(--wp-orange);background:var(--wp-orange-soft)}
-
-/* Warm, quiet surfaces balance the cool blue without competing with the logo. */
-.category-card:hover,.category-card.selected{
-  border-color:#F2B77F;
-  background:var(--wp-ivory);
-  box-shadow:0 10px 26px rgba(217,103,13,.10);
-}
-.category-card.selected .category-image{outline:2px solid #F4B77F;outline-offset:2px}
-.filter-chip.active{
-  color:#A94E08;
-  background:var(--wp-orange-soft);
-  border-color:#F4C79F;
-}
-.product-badge{
-  color:#A94E08;
-  background:#FFF4E9;
-  border-color:#F7D6B8;
-}
-.product-badge.soft-badge{color:#173A8A;background:#EEF3FF;border-color:#D9E3FA}
-.product-meta b,.catalogue-info>div b{color:#202735}
+.trust-icon{color:var(--wp-blue);background:#eef3ff}
+.category-card:hover,.category-card.selected{border-color:#b9c9eb;box-shadow:0 9px 24px rgba(23,58,138,.10)}
+.category-card.selected .category-image{outline:2px solid rgba(245,130,32,.65);outline-offset:2px}
+.filter-chip.active{color:var(--wp-blue);background:#e8efff;border-color:#cbd8fa}
+.product-badge{color:var(--wp-blue);background:#fff;border:1px solid rgba(23,58,138,.08)}
+.product-badge:before{content:"";display:inline-block;width:6px;height:6px;margin:0 6px 1px 0;border-radius:50%;background:var(--wp-orange)}
+.product-badge.soft-badge{color:var(--wp-blue);background:#eef3ff;border-color:#d9e3fa}
+.product-meta b,.catalogue-info>div b{color:#142b68}
 .product-meta span i{color:var(--wp-orange)}
-.add-button{
-  color:#A94E08;
-  background:#FFF4E9;
-  border-color:#F4C79F;
-}
-.add-button:hover{background:var(--wp-orange);border-color:var(--wp-orange);color:#fff}
-.text-link,.continue-link,.back-to-bag{color:#B85B12}
-.text-link:hover,.continue-link:hover,.back-to-bag:hover{color:#173A8A}
+.add-button{color:var(--wp-blue);background:#f0f4ff;border-color:#d5def4}
+.add-button:hover{background:var(--wp-blue);color:#fff;border-color:var(--wp-blue)}
+.text-link,.continue-link,.back-to-bag{color:var(--wp-blue)}
+.text-link:hover,.continue-link:hover,.back-to-bag:hover{color:#0f2865}
 .heart.saved,.catalogue-heart.saved,.detail-save.saved{color:var(--wp-orange)}
-
-/* Pay Later becomes the warm signature moment rather than another blue panel. */
-.paylater-banner{
-  background:linear-gradient(115deg,#FFF4E8 0%,#F9E6D2 58%,#F4D2B1 100%);
-  border:1px solid #F2D7BD;
-}
-.paylater-mark{color:#E9B98E}
-.paylater-mark span{color:var(--wp-orange)}
-.pay-orb{background:#F6C99F}
-.pay-card{
-  background:linear-gradient(135deg,#173A8A 0%,#2452A5 68%,#D9670D 160%);
-  box-shadow:0 22px 48px rgba(23,58,138,.24);
-}
-.pay-card-chip{background:linear-gradient(135deg,#F8D9A8,#DFA85C)}
-.paylater-copy .button-blue{
-  background:var(--wp-orange);
-  color:#fff;
-  box-shadow:0 9px 22px rgba(217,103,13,.18);
-}
-.paylater-copy .button-blue:hover{background:#D9670D}
-
-/* Forms, checkout, account and order states share the same accent language. */
-.commerce-primary,.detail-add-button,.account-primary{
-  background:var(--wp-orange);
-  border-color:var(--wp-orange);
-  color:#fff;
-}
-.commerce-primary:hover,.detail-add-button:hover,.account-primary:hover{
-  background:#D9670D;border-color:#D9670D;
-}
-.payment-choice:has(input:checked),.payment-choice.selected{
-  border-color:#F2B77F;
-  background:#FFFAF5;
-}
-.checkout-progress .current,.orders-tabs button.active{color:#B85B12}
+.paylater-banner{background:linear-gradient(112deg,#f5f7fc 0%,#fffaf5 100%);border:1px solid #e9edf5}
+.paylater-mark{color:#dce5fa}.paylater-mark span{color:var(--wp-orange)}
+.pay-orb{background:#e6edfc}
+.pay-card{background:linear-gradient(135deg,#12347e,#3769c5)}
+.pay-card-chip{background:linear-gradient(135deg,#f8d9a8,#dfa85c)}
+.paylater-copy .button-blue{background:var(--wp-blue);color:#fff}
+.paylater-copy .button-blue:hover{background:#102b70}
+.paylater-copy .eyebrow:after{content:"";display:inline-block;width:20px;height:2px;margin:0 0 3px 9px;background:var(--wp-orange)}
+.commerce-primary,.detail-add-button,.account-primary{background:var(--wp-blue);border-color:var(--wp-blue);color:#fff}
+.commerce-primary:hover,.detail-add-button:hover,.account-primary:hover{background:#102b70;border-color:#102b70}
+.payment-choice:has(input:checked),.payment-choice.selected{border-color:#9db3e3;background:#f8faff}
+.checkout-progress .current,.orders-tabs button.active{color:var(--wp-blue)}
 .orders-tabs button.active:after{background:var(--wp-orange)}
-.order-status,.application-status{
-  color:#A94E08;
-  background:#FFF0E2;
-  border-color:#F4C79F;
-}
-.tracking-step.complete .tracking-dot,.tracking-step.current .tracking-dot{
-  background:var(--wp-orange);border-color:var(--wp-orange);
-}
-.delivery-confirmation{background:#FFFAF5;border-color:#F2D7BD}
-.application-start,.application-note{background:#FFFAF5;border-color:#F2D7BD}
-.account-stat .stat-icon{color:var(--wp-orange);background:var(--wp-orange-soft)}
-.account-side-link.active,.account-side-link[aria-current="page"]{
-  color:#A94E08;background:#FFF0E2;
-}
-.profile-grid input:focus,.address-edit input:focus,.application-form select:focus,.field-grid input:focus,.field-grid textarea:focus{
-  border-color:#EFA66C;
-  box-shadow:0 0 0 3px rgba(245,130,32,.12);
-}
+.order-status,.application-status{color:var(--wp-blue);background:#eef3ff;border-color:#d9e3fa}
+.order-status:before,.application-status:before{content:"";display:inline-block;width:6px;height:6px;margin:0 6px 1px 0;border-radius:50%;background:var(--wp-orange)}
+.tracking-step.complete .tracking-dot,.tracking-step.current .tracking-dot{background:var(--wp-blue);border-color:var(--wp-blue)}
+.delivery-confirmation{background:#f8faff;border-color:#e1e9f8}
+.application-start,.application-note{background:#fafbfe;border-color:#e7ebf2}
+.account-stat .stat-icon{color:var(--wp-blue);background:#eef3ff}
+.account-side-link.active,.account-side-link[aria-current="page"]{color:var(--wp-blue);background:#eef3ff}
+.profile-grid input:focus,.address-edit input:focus,.application-form select:focus,.field-grid input:focus,.field-grid textarea:focus{border-color:#9db3e3;box-shadow:0 0 0 3px rgba(23,58,138,.10)}
 .footer-note strong{color:var(--wp-orange)}
-.mobile-nav a.current{color:#A94E08;background:#FFF0E2}
+.mobile-nav a.current{color:var(--wp-blue);background:#edf2ff}
 .mobile-nav a.current:after{background:var(--wp-orange)}
 #mobile-cart-count{background:var(--wp-orange)}
-.toast{border-color:#F2D7BD}
-
-/* Avoid orange text on white where contrast would be weak. */
-.button-light,.button-blue,.commerce-primary,.detail-add-button,.account-primary{font-weight:700}
-@media(max-width:650px){
-  .hero .button-light{box-shadow:0 7px 18px rgba(217,103,13,.22)}
-  .paylater-banner{background:linear-gradient(145deg,#FFF4E8 0%,#F7E2CD 100%)}
-}
+.toast{border-color:#e7ebf2}
