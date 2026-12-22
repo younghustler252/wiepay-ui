@@ -17,6 +17,8 @@ A standalone customer-facing HTML/CSS/JavaScript prototype for exploring the Wie
 - Product discovery/listing with category filters, search, sorting and wishlist interaction
 - Product detail with image thumbnails, colour and size selection, quantity controls, wishlist and add-to-bag interaction
 - Shopping bag with quantity adjustment, item removal and order summary
+- Customer order history with active/delivered/cancelled filters
+- Order detail and delivery tracking, including delivery acknowledgement and issue-reporting prototype states
 - Checkout with contact details, delivery address, online payment / eligibility-gated Pay Later selection, and a non-transactional order review
 - Order history with filters, order detail, delivery timeline, and simulated delivery confirmation / issue reporting
 - Responsive customer navigation aligned to Home, Categories, Cart, Orders and Account
