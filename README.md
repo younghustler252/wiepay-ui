@@ -11,6 +11,10 @@ A standalone customer-facing HTML/CSS/JavaScript prototype for exploring the Wie
 - Reference-led styling: strongly rounded cards and controls, outlined icon treatments, and a fully pill-shaped floating mobile navigation dock.
 - Compact homepage hero and Pay Later promotional banner.
 
+## Shared design system
+
+A shared `premium-system.css` layer is loaded after the page-specific stylesheets on every customer screen. It establishes consistent Inter typography, readable text sizing, spacing, card and form treatments, and responsive rules across the homepage, catalogue, product detail, bag, checkout, orders, account and Pay Later screens. Existing page-specific styles remain in place beneath this shared layer.
+
 ## Current screens
 
 - Customer shopping homepage
