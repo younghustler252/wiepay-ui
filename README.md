@@ -15,6 +15,10 @@ A standalone customer-facing HTML/CSS/JavaScript prototype for exploring the Wie
 
 A shared `premium-system.css` layer is loaded after the page-specific stylesheets on every customer screen. It establishes consistent Inter typography, readable text sizing, spacing, card and form treatments, and responsive rules across the homepage, catalogue, product detail, bag, checkout, orders, account and Pay Later screens. Existing page-specific styles remain in place beneath this shared layer.
 
+## Brand and icon system
+
+All customer screens use the repository-local `wiepay-logo.png` asset for consistent branding. Interface symbols have been replaced with Lucide icons using a consistent stroke weight, including navigation, search, account, cart, wishlist, delivery and status affordances. The Pay Later card artwork also uses the WiePay logo. Lucide is loaded from a pinned CDN release; dynamic wishlist and empty-bag states render the same icon set.
+
 ## Current screens
 
 - Customer shopping homepage
