@@ -18,6 +18,7 @@ A standalone customer-facing HTML/CSS/JavaScript prototype for exploring the Wie
 - Product detail with image thumbnails, colour and size selection, quantity controls, wishlist and add-to-bag interaction
 - Shopping bag with quantity adjustment, item removal and order summary
 - Checkout with contact details, delivery address, online payment / eligibility-gated Pay Later selection, and a non-transactional order review
+- Order history with filters, order detail, delivery timeline, and simulated delivery confirmation / issue reporting
 - Responsive customer navigation aligned to Home, Categories, Cart, Orders and Account
 - Pay Later promotional entry point
 
@@ -30,8 +31,8 @@ Open index.html in a modern browser. No build step or backend is required. Produ
 - This repository is a visual and interaction reference only, separate from the production wiepay repository.
 - No production PHP, authentication, checkout, BNPL eligibility, payment, or order logic is included.
 - Product listings, prices, ratings, seller information and product attributes are illustrative sample content.
-- Cart and checkout interactions are local prototype demonstrations only; no real payment, eligibility check, or order submission occurs.
-- Order history, account and Pay Later application screens remain future prototype work.
+- Cart, checkout, order history and delivery interactions are local prototype demonstrations only; no real payment, eligibility check, fulfilment event, dispute submission, or order submission occurs.
+- Account and Pay Later application screens remain future prototype work.
 - The prototype is not a production-ready commerce application.
 
 ## Brand asset
