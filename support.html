@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#19263F">
+<title>Help & support — WiePay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles-option-c.css">
+<link rel="stylesheet" href="cart-checkout.css">
+<link rel="stylesheet" href="premium-system.css">
+<link rel="stylesheet" href="shared-shell.css">
+<link rel="stylesheet" href="support.css">
+<link rel="stylesheet" href="colour-system.css">
+</head>
+<body class="inner-page support-page">
+<div class="announcement">We're here to make every WiePay experience clearer.</div>
+<header data-wp-header></header>
+<nav data-wp-desktop-nav></nav>
+<main class="support-main">
+  <div class="breadcrumbs"><a href="index.html">Home</a><span>›</span><span>Help & support</span></div>
+  <section class="support-hero">
+    <span class="eyebrow">WIEPAY HELP CENTRE</span>
+    <h1>How can we<br><em>help you today?</em></h1>
+    <p>Find an answer, get help with an order or send our team a message.</p>
+    <label class="support-search"><i data-lucide="search" aria-hidden="true"></i><input id="faq-search" type="search" placeholder="Search orders, payments, delivery..." aria-label="Search help topics"></label>
+  </section>
+  <section class="support-topics">
+    <a href="#orders-help"><span><i data-lucide="package" aria-hidden="true"></i></span><b>Orders & delivery</b><small>Tracking, delivery and returns</small></a>
+    <a href="#payment-help"><span><i data-lucide="wallet" aria-hidden="true"></i></span><b>Payments & Pay Later</b><small>Payments, applications and repayments</small></a>
+    <a href="#account-help"><span><i data-lucide="user-round" aria-hidden="true"></i></span><b>Account & profile</b><small>Sign-in, profile and security</small></a>
+  </section>
+  <section class="support-content">
+    <div class="support-faq-column">
+      <div class="support-section-heading"><div><span class="eyebrow">QUICK ANSWERS</span><h2>Frequently asked questions</h2></div><span id="faq-result-count">6 topics</span></div>
+      <div class="support-faq-list">
+        <details class="support-faq" id="orders-help" data-search="order tracking delivery status vendor sellers different deliveries">
+          <summary>How do I track my order?</summary>
+          <p>Open <a href="orders.html">My orders</a> from your account and select an order to view its latest progress. If your basket includes products from different stores, you may see separate delivery groups under one customer order.</p>
+        </details>
+        <details class="support-faq" data-search="multiple deliveries vendors sellers separate delivery groups">
+          <summary>Why is my order arriving in more than one delivery?</summary>
+          <p>WiePay brings products from independent stores into one shopping experience. Each store may prepare and dispatch its own products, so one checkout can result in multiple delivery groups. You can follow them from the same order details page.</p>
+        </details>
+        <details class="support-faq" id="payment-help" data-search="pay later apply application eligibility approval documents credit">
+          <summary>How do I apply for Pay Later?</summary>
+          <p>Complete your customer profile, open <a href="pay-later.html">Pay Later</a>, provide the requested information and supporting documents, then submit your application. Pay Later becomes available only after an approval decision; applying does not guarantee approval.</p>
+        </details>
+        <details class="support-faq" data-search="pay later repayment balance limit due dates">
+          <summary>Where can I see my Pay Later balance and repayments?</summary>
+          <p>Once approved, your Pay Later account area shows your available limit, outstanding balance and repayment information. In this prototype, those figures are illustrative and locally simulated.</p>
+        </details>
+        <details class="support-faq" id="account-help" data-search="account login sign in password profile email phone">
+          <summary>How do I update my account details?</summary>
+          <p>Sign in, open <a href="account.html">My account</a> and choose Personal details or Delivery addresses. Changes in this prototype are stored in your current browser only.</p>
+        </details>
+        <details class="support-faq" data-search="return refund damaged wrong item missing dispute issue">
+          <summary>What should I do if something is wrong with my order?</summary>
+          <p>Open the order details page, choose Report a problem and select the reason that best describes the issue. The prototype records a local sample state only; it does not contact a store or create a real support case.</p>
+        </details>
+      </div>
+      <p class="support-no-results" id="faq-no-results" hidden>No help topics match that search. Try another word or send us a message.</p>
+    </div>
+    <aside class="support-contact-card">
+      <span class="support-contact-icon"><i data-lucide="message-circle" aria-hidden="true"></i></span>
+      <span class="eyebrow">STILL NEED A HAND?</span>
+      <h2>Send us a message.</h2>
+      <p>Tell us what you need help with and we'll create a sample support request for you to review.</p>
+      <a class="commerce-primary" href="#contact-form">Contact support <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      <small>Prototype only. No message is sent.</small>
+    </aside>
+  </section>
+  <section class="support-form-section" id="contact-form">
+    <div class="support-form-heading"><span class="eyebrow">CONTACT WIEPAY</span><h2>How can we help?</h2><p>Share a few details so we can create your sample support request.</p></div>
+    <form id="support-form" class="support-form">
+      <div class="support-form-grid">
+        <label>Your name<input name="name" autocomplete="name" placeholder="Enter your name" required></label>
+        <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>What do you need help with?<select name="topic" required><option value="">Choose a topic</option><option>Order and delivery</option><option>Payment issue</option><option>Pay Later application</option><option>Pay Later repayment</option><option>Account access</option><option>Return or refund</option><option>Other</option></select></label>
+        <label>Order reference <span>(optional)</span><input name="orderRef" placeholder="e.g. WP-12345678"></label>
+        <label class="support-form-wide">Your message<textarea name="message" rows="5" placeholder="Tell us a little more about what happened..." required></textarea></label>
+      </div>
+      <div class="support-form-bottom"><p>This creates a local prototype request only. Do not include passwords or sensitive identity details.</p><button class="commerce-primary" type="submit">Create support request <i data-lucide="arrow-right" aria-hidden="true"></i></button></div>
+    </form>
+    <section class="support-success" id="support-success" hidden>
+      <span><i data-lucide="check" aria-hidden="true"></i></span><div><b>Your sample request is ready.</b><p id="support-reference"></p><small>It has been saved in this browser only. No support team has been contacted.</small></div><button type="button" id="new-support-request" class="text-action">Create another request</button>
+    </section>
+  </section>
+  <p class="support-disclaimer">Help content is illustrative. Support messages and requests are stored in this browser for the prototype only.</p>
+</main>
+<footer id="footer"><div class="footer-main"><div><img class="footer-logo" src="wiepay-logo.png" alt="WiePay"><p>A smarter, more flexible way to shop.</p></div><div><b>Discover</b><a href="products.html">Explore products</a><a href="orders.html">My orders</a></div><div><b>Your account</b><a href="account.html">My account</a><a href="pay-later.html">Pay Later</a></div><div class="footer-note">Shopping made<br><strong>simple.</strong><span>© 2026 WiePay. Prototype concept.</span></div></div></footer>
+<nav data-wp-mobile-nav></nav>
+<div class="toast" id="support-toast" role="status" aria-live="polite"></div>
+<script src="shared-shell.js"></script>
+<script src="wishlist.js"></script>
+<script src="support.js"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script>if(window.lucide){window.lucide.createIcons({attrs:{'stroke-width':1.8}})}</script>
+</body>
+</html>
