@@ -310,3 +310,5 @@ i[data-lucide] svg{display:block;width:1em;height:1em;stroke:currentColor;fill:n
 
 /* Checkout account requirement and account authentication entry point */
 .checkout-auth-note{font-size:12px;color:#7b879b;margin-top:10px}.checkout-auth-note a,.account-auth-link{color:#173a8a;font-weight:700}.account-auth-link{margin:0 0 16px auto;display:flex;width:max-content;align-items:center;gap:10px}.checkout-error a{color:#173a8a;text-decoration:underline;font-weight:700}
+
+.prototype-control-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.prototype-control-actions button[hidden]{display:none}@media(max-width:600px){.prototype-control-actions{justify-content:flex-start}}
