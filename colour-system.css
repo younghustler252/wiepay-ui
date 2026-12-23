@@ -247,3 +247,22 @@ footer{background:var(--wp-primary);color:#fff}
 .document-preview{display:block;max-width:160px;max-height:130px;object-fit:contain;margin-top:10px;border:1px solid var(--wp-line);border-radius:12px;background:#fff;padding:5px}
 .document-preview[hidden]{display:none!important}
 .settings-list button.text-action{font:700 12px Inter,Arial,sans-serif;cursor:pointer}
+
+/* Functional homepage sorting, product detail panels and responsive header actions. */
+.home-sort-wrap{position:relative}
+.home-sort-menu{position:absolute;z-index:30;right:0;top:calc(100% + 9px);min-width:205px;padding:6px;border:1px solid var(--wp-line);border-radius:15px;background:#fff;box-shadow:0 14px 35px rgba(25,38,63,.14)}
+.home-sort-menu[hidden]{display:none!important}
+.home-sort-menu button{display:block;width:100%;padding:10px 12px;border:0;border-radius:9px;background:transparent;text-align:left;color:var(--wp-text-secondary);font:600 12px Inter,Arial,sans-serif;cursor:pointer}
+.home-sort-menu button:hover,.home-sort-menu button:focus-visible{background:var(--wp-primary-soft);color:var(--wp-primary)}
+.detail-review-summary{display:flex;align-items:center;gap:22px;padding:18px 20px;margin-bottom:15px;border-radius:15px;background:var(--wp-secondary-soft)}
+.detail-review-summary>div:first-child strong{display:block;color:var(--wp-primary);font-size:32px;line-height:1}
+.detail-review-summary>div:first-child span,.detail-review-summary small{display:block;color:var(--wp-muted);font-size:10px;margin-top:5px}
+.detail-review-summary>div:last-child b{display:block;color:var(--wp-accent-strong);letter-spacing:.08em}
+.detail-review{padding:17px 0;border-bottom:1px solid var(--wp-line)}
+.detail-review>div{display:flex;justify-content:space-between;gap:12px}
+.detail-review>div b{color:var(--wp-primary);font-size:13px}
+.detail-review>div span{color:var(--wp-accent-strong);font-size:12px}
+.detail-review>small{display:block;color:var(--wp-muted);font-size:10px;margin-top:5px}
+.detail-review p{color:var(--wp-text-secondary);font-size:13px;line-height:1.65;margin:9px 0 0}
+.detail-description-panel a{color:var(--wp-brand);font-weight:700}
+@media(max-width:650px){.site-header .brand{width:98px}.site-header .header-actions{gap:6px;flex-shrink:0}.site-header .header-actions .icon-button{width:34px;height:34px;flex-shrink:0}.site-header .search{min-width:0}.site-header .header-actions .saved-header-action svg{width:17px;height:17px}}
