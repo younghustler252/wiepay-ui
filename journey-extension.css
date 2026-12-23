@@ -73,3 +73,10 @@
 @media(max-width:760px){.profile-completion-card{grid-template-columns:1fr;padding:18px}.profile-required-card{align-items:flex-start;flex-direction:column}.paylater-ledger-layout{grid-template-columns:1fr}.paylater-ledger-empty{align-items:flex-start;flex-direction:column}.delivery-groups-list{grid-template-columns:1fr}.delivery-groups-heading{flex-direction:column}.delivery-groups-count{align-self:flex-start}.delivery-group-bottom{align-items:flex-start;flex-direction:column}}
 
 .checkout-delivery-groups-note{max-width:670px;margin:8px 0 0;padding-left:11px;border-left:2px solid #23966e;color:#718090;font-size:10px;line-height:1.6}
+
+.delivery-group-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.delivery-group-issue{margin-top:12px;padding:12px;background:#f7f9fa;border-radius:12px}
+.delivery-group-issue label{display:grid;gap:6px;font-size:10px;color:#566273;font-weight:700}
+.delivery-group-issue select{width:100%;min-height:38px;border:1px solid #dce3e8;border-radius:8px;background:#fff;padding:0 9px;font:inherit;font-size:10px;color:#263246}
+.delivery-group-issue button{margin-top:9px;border:0;border-radius:999px;background:#19263f;color:#fff;padding:9px 12px;font-size:9px;font-weight:700;cursor:pointer}
+.delivery-group-issue p{font-size:10px;color:#b74c43;margin:0 0 6px}
