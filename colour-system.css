@@ -5,16 +5,16 @@
   --wp-primary-hover:#111C2E;
   --wp-primary-soft:#EEF1F5;
   --wp-secondary:#23966E;
-  --wp-secondary-strong:#1D805D;
+  --wp-secondary-strong:#176B4D;
   --wp-secondary-soft:#EAF5EF;
   --wp-accent:#E99545;
-  --wp-accent-strong:#D7802F;
+  --wp-accent-strong:#A45613;
   --wp-accent-soft:#FFF3E7;
   --wp-brand:#173A8A;
   --wp-brand-soft:#EEF2FA;
   --wp-text:#1D2939;
   --wp-text-secondary:#596579;
-  --wp-muted:#7B8595;
+  --wp-muted:#667184;
   --wp-bg:#F7F8FA;
   --wp-surface:#FFFFFF;
   --wp-line:#E7EAF0;
@@ -33,10 +33,10 @@
   --foreground:var(--wp-text);
   --primary:var(--wp-primary);
   --primary-foreground:#FFFFFF;
-  --secondary:var(--wp-secondary);
+  --secondary:var(--wp-secondary-strong);
   --secondary-foreground:#FFFFFF;
   --accent:var(--wp-accent);
-  --accent-foreground:#FFFFFF;
+  --accent-foreground:var(--wp-primary);
   --border:var(--wp-line);
   --input:#DDE2E9;
   --ring:rgba(35,150,110,.35);
@@ -60,7 +60,7 @@ p{color:inherit}
 .search:focus-within{border-color:rgba(35,150,110,.55);box-shadow:0 0 0 3px rgba(35,150,110,.11)}
 .search-icon{color:var(--wp-text-secondary)}
 .icon-button{color:var(--wp-primary)}
-.cart-action b{background:var(--wp-accent);color:#fff}
+.cart-action b{background:var(--wp-accent-strong);color:#fff}
 .desktop-nav{color:var(--wp-text-secondary);border-color:var(--wp-line)}
 .desktop-nav a.active{color:var(--wp-primary)}
 .desktop-nav a.active:after{background:var(--wp-secondary)}
@@ -230,5 +230,10 @@ footer{background:var(--wp-primary);color:#fff}
 .mobile-nav a.current{color:var(--wp-primary);background:#EEF1F5}
 .mobile-nav a.current:after{background:var(--wp-secondary)}
 .mobile-nav a.current>span{color:var(--wp-primary)}
-.mobile-cart-count{background:var(--wp-accent);color:#fff}
+.mobile-cart-count{background:var(--wp-accent-strong);color:#fff}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+/* Readability pass for small supporting copy and compact status labels. */
+.prototype-disclaimer,.account-disclaimer,.auth-disclaimer,.order-date,.order-card-copy small,.order-card-total small,.detail-order-item small,.tracking-step small,.saved-address small,.settings-list small,.application-state small,.document-upload small,.secure-note,.breadcrumbs,.catalogue-count,.catalogue-info p,.detail-rating,.summary-note,.secure-summary{color:#667184}
+.order-status.pending_payment,.order-status.disputed,.order-status.return_requested,.application-status.pending,.application-note b{color:#935113}
+.application-status.approved,.order-status.delivered,.order-status.returned,.order-status.refunded,.stat-status,.checkout-assurance{color:#176B4D}
