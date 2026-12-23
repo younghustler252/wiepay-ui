@@ -237,3 +237,13 @@ footer{background:var(--wp-primary);color:#fff}
 .prototype-disclaimer,.account-disclaimer,.auth-disclaimer,.order-date,.order-card-copy small,.order-card-total small,.detail-order-item small,.tracking-step small,.saved-address small,.settings-list small,.application-state small,.document-upload small,.secure-note,.breadcrumbs,.catalogue-count,.catalogue-info p,.detail-rating,.summary-note,.secure-summary{color:#667184}
 .order-status.pending_payment,.order-status.disputed,.order-status.return_requested,.application-status.pending,.application-note b{color:#935113}
 .application-status.approved,.order-status.delivered,.order-status.returned,.order-status.refunded,.stat-status,.checkout-assurance{color:#176B4D}
+
+/* Saved-items entry point and local document preview. */
+.saved-header-action{position:relative;color:var(--wp-primary)}
+.saved-header-action b{position:absolute;top:-5px;right:-4px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--wp-accent-strong);color:#fff;font-size:9px;line-height:16px;text-align:center;font-weight:750}
+.saved-header-action b[hidden]{display:none!important}
+.saved-header-action svg{width:19px;height:19px}
+.document-feedback{display:block;margin-top:7px;color:var(--wp-text-secondary);font-size:11px}
+.document-preview{display:block;max-width:160px;max-height:130px;object-fit:contain;margin-top:10px;border:1px solid var(--wp-line);border-radius:12px;background:#fff;padding:5px}
+.document-preview[hidden]{display:none!important}
+.settings-list button.text-action{font:700 12px Inter,Arial,sans-serif;cursor:pointer}
