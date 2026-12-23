@@ -26,8 +26,9 @@ All customer screens use the repository-local `wiepay-logo.png` asset for consis
 - Product detail with image thumbnails, colour and size selection, quantity controls, wishlist and add-to-bag interaction
 - Shopping bag with quantity adjustment, item removal and order summary
 - Customer account overview with editable profile details, saved delivery address, security preferences and wallet summary
-- Pay Later information and application journey with document-step preview and pending-review state
-- Customer order history and order detail with delivery tracking, acknowledgement and issue-reporting prototype states
+- Customer authentication screens for sign-in, registration, simulated email verification, password recovery and sign-out
+- Pay Later information and application journey with document-step preview, pending review, simulated approval/rejection and an illustrative active account
+- Customer order history seeded with examples across payment pending, confirmed, processing, shipped, delivered, cancelled, disputed, return-requested, returned and refunded states; order detail, tracking, acknowledgement and issue-reporting
 - Checkout with contact details, delivery address, online payment / eligibility-gated Pay Later selection, and a non-transactional order review
 - Responsive customer navigation aligned to Home, Categories, Cart, Orders and Account
 - Pay Later promotional entry point
@@ -39,7 +40,7 @@ Open index.html in a modern browser. No build step or backend is required. Produ
 ## Important boundaries
 
 - This repository is a visual and interaction reference only, separate from the production wiepay repository.
-- No production PHP, authentication, checkout, BNPL eligibility, payment, or order logic is included.
+- No production PHP, authentication, checkout, BNPL eligibility, payment, or order logic is included. Authentication and all account/credit states are simulated locally.
 - Product listings, prices, ratings, seller information and product attributes are illustrative sample content.
 - Cart, checkout, order history and delivery interactions are local prototype demonstrations only; no real payment, eligibility check, fulfilment event, dispute submission, or order submission occurs.
 - Account profile edits, saved address, notification preference and Pay Later application status are local browser demonstrations only.
