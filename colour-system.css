@@ -1,0 +1,234 @@
+/* WiePay customer colour system — navy primary, emerald secondary, restrained orange promotions.
+   Applied as one shared layer after page styles so every customer screen uses the same colour roles. */
+:root{
+  --wp-primary:#19263F;
+  --wp-primary-hover:#111C2E;
+  --wp-primary-soft:#EEF1F5;
+  --wp-secondary:#23966E;
+  --wp-secondary-strong:#1D805D;
+  --wp-secondary-soft:#EAF5EF;
+  --wp-accent:#E99545;
+  --wp-accent-strong:#D7802F;
+  --wp-accent-soft:#FFF3E7;
+  --wp-brand:#173A8A;
+  --wp-brand-soft:#EEF2FA;
+  --wp-text:#1D2939;
+  --wp-text-secondary:#596579;
+  --wp-muted:#7B8595;
+  --wp-bg:#F7F8FA;
+  --wp-surface:#FFFFFF;
+  --wp-line:#E7EAF0;
+  --wp-danger:#C14B55;
+  --wp-danger-soft:#FFF0F0;
+
+  /* Existing page styles share these aliases; primary is now navy, not royal blue. */
+  --blue:var(--wp-primary);
+  --navy:var(--wp-primary);
+  --orange:var(--wp-accent);
+  --ink:var(--wp-text);
+  --muted:var(--wp-muted);
+  --line:var(--wp-line);
+  --soft:var(--wp-bg);
+  --background:var(--wp-bg);
+  --foreground:var(--wp-text);
+  --primary:var(--wp-primary);
+  --primary-foreground:#FFFFFF;
+  --secondary:var(--wp-secondary);
+  --secondary-foreground:#FFFFFF;
+  --accent:var(--wp-accent);
+  --accent-foreground:#FFFFFF;
+  --border:var(--wp-line);
+  --input:#DDE2E9;
+  --ring:rgba(35,150,110,.35);
+}
+html{color-scheme:light}
+body{background:var(--wp-bg);color:var(--wp-text)}
+.inner-page{background:var(--wp-bg)}
+h1,h2,h3,h4,.section-heading h2,.catalogue-intro h1,.commerce-heading h1,
+.orders-heading h1,.order-detail-heading h1,.detail-copy h1,.account-welcome h1,
+.panel-title-row h2,.panel-heading h2,.summary-panel h2,.form-section-title h2{
+  color:var(--wp-text);
+}
+p{color:inherit}
+.eyebrow,.detail-kicker,.product-category,.catalogue-info>span{
+  color:var(--wp-muted);
+}
+.announcement{background:var(--wp-primary);color:#F0F3F7}
+.announcement a{color:#FFFFFF}
+.site-header{background:transparent}
+.search{background:#F0F2F5;border-color:#ECEFF3}
+.search:focus-within{border-color:rgba(35,150,110,.55);box-shadow:0 0 0 3px rgba(35,150,110,.11)}
+.search-icon{color:var(--wp-text-secondary)}
+.icon-button{color:var(--wp-primary)}
+.cart-action b{background:var(--wp-accent);color:#fff}
+.desktop-nav{color:var(--wp-text-secondary);border-color:var(--wp-line)}
+.desktop-nav a.active{color:var(--wp-primary)}
+.desktop-nav a.active:after{background:var(--wp-secondary)}
+.secure-note,.breadcrumbs,.catalogue-intro p,.commerce-heading p,
+.orders-heading p,.order-detail-heading p,.account-welcome p,
+.products-heading p,.detail-description,.summary-note,.secure-summary{
+  color:var(--wp-muted);
+}
+
+/* Navy is the action and headline colour. Royal blue stays a supporting brand detail. */
+.hero{background:linear-gradient(112deg,#19263F 0%,#24364D 66%,#315348 100%);color:#fff}
+.hero .eyebrow{color:#D7E0E9}
+.hero .eyebrow i{background:var(--wp-accent)}
+.hero h1,.hero h1 em{color:#fff}
+.hero h1 em{color:#F0B879}
+.hero-copy>p,.hero-proof,.hero-link{color:#E1E7ED}
+.button-light{background:#fff;color:var(--wp-primary)}
+.button-blue,.commerce-primary,.detail-add-button,.account-primary,.auth-submit{
+  background:var(--wp-primary);color:#fff;
+}
+.button-blue:hover,.commerce-primary:hover,.detail-add-button:hover,.account-primary:hover,.auth-submit:hover{
+  background:var(--wp-primary-hover);
+}
+.button,.commerce-primary,.detail-add-button,.account-primary,.auth-submit{
+  box-shadow:0 7px 17px rgba(25,38,63,.13);
+}
+.hero-proof .proof-icon,.trust-icon{background:#EEF1F5;color:var(--wp-primary)}
+.category-all{background:linear-gradient(135deg,#19263F,#30465B);color:#fff}
+.text-link,.continue-link,.back-to-bag,.account-stat a,.settings-list a,
+.paylater-callout a,.paylater-faq a,.text-action,.breadcrumbs a{
+  color:var(--wp-brand);
+}
+.category-card{border-color:var(--wp-line);background:#fff}
+.category-card:hover,.category-card.selected{border-color:rgba(35,150,110,.55);box-shadow:0 7px 22px rgba(35,150,110,.09)}
+.filter-chip{color:var(--wp-text-secondary);border-color:var(--wp-line)}
+.filter-chip.active{background:var(--wp-secondary-soft);border-color:#C7E5D7;color:var(--wp-secondary-strong)}
+.sort-button,.sort-control select{color:var(--wp-text-secondary);border-color:var(--wp-line)}
+.product-card,.catalogue-product{background:#fff;border-color:var(--wp-line)}
+.product-card:hover,.catalogue-product:hover{box-shadow:0 12px 28px rgba(25,38,63,.08);border-color:#D9DFE7}
+.product-image,.catalogue-image,.detail-main-image{background:#F0F2F5}
+.product-info h3,.catalogue-info h2,.product-meta b,.catalogue-info>div b,
+.detail-copy h1,.detail-price,.bag-item-price,.summary-total strong,
+.checkout-mini-item strong,.order-card-total b,.detail-order-item strong{
+  color:var(--wp-primary);
+}
+.product-meta span,.catalogue-info>div small{color:var(--wp-muted)}
+.product-badge{color:var(--wp-primary);background:#fff;border-color:#E8EBF0}
+.soft-badge,.product-badge.promo{color:#A75F1D;background:var(--wp-accent-soft);border-color:#F5DFC7}
+.add-button{background:var(--wp-primary-soft);border-color:#DFE4EA;color:var(--wp-primary)}
+.add-button:hover{background:var(--wp-primary);border-color:var(--wp-primary);color:#fff}
+.heart.saved,.catalogue-heart.saved,.detail-save.saved{color:#D65E69}
+.tag-spark{background:var(--wp-accent-soft);color:var(--wp-accent-strong)}
+.tag-check{background:var(--wp-secondary-soft);color:var(--wp-secondary-strong)}
+.hero-pagination b{background:var(--wp-accent)}
+.paylater-banner{background:linear-gradient(112deg,#F0F3F5 0%,#F7F5F0 100%)}
+.paylater-copy .eyebrow{color:var(--wp-secondary-strong)}
+.paylater-mark span{color:#E9B483}
+.pay-orb{background:#E5ECE9}
+.pay-card{background:linear-gradient(135deg,#19263F 0%,#26394C 78%,#315348 100%);color:#fff}
+.pay-card i{color:#F0B879}
+.paylater-callout{background:linear-gradient(110deg,#F0F3F5,#F7F5F0)}
+.paylater-callout b{color:var(--wp-primary)}
+.paylater-mini{background:var(--wp-primary);color:#fff}
+.paylater-callout a{color:var(--wp-brand)}
+footer{background:var(--wp-primary);color:#fff}
+.footer-main p,.footer-main a{color:#C4CDD8}
+.footer-note{color:#E6EBF0}
+.footer-note strong{color:#F0B879}
+.footer-note span{color:#AAB5C3}
+.toast{background:var(--wp-primary);color:#fff}
+
+/* Product details: navy for purchase action, emerald for eligibility/value states. */
+.breadcrumbs a{color:var(--wp-brand)}
+.catalogue-count{background:#EFF1F4;color:var(--wp-muted)}
+.catalogue-product:hover{border-color:#DDE3E9}
+.detail-thumbnails button.selected{border-color:var(--wp-secondary)}
+.detail-kicker span{color:var(--wp-accent-strong)}
+.detail-rating b{color:var(--wp-accent-strong)}
+.detail-price span{color:var(--wp-secondary-strong);background:var(--wp-secondary-soft)}
+.size-options button{color:var(--wp-text-secondary)}
+.size-options button.selected{border-color:var(--wp-secondary);background:var(--wp-secondary-soft);color:var(--wp-secondary-strong)}
+.detail-add-button{background:var(--wp-primary)}
+.detail-add-button span{color:#F0B879}
+.detail-assurances>div>span{background:var(--wp-primary-soft);color:var(--wp-primary)}
+.detail-tabs button.active{color:var(--wp-primary);border-color:var(--wp-secondary)}
+
+/* Cart and checkout. */
+.bag-panel,.summary-panel,.form-panel{border-color:var(--wp-line);box-shadow:0 7px 24px rgba(25,38,63,.045)}
+.commerce-heading h1,.panel-heading h2,.summary-panel h2,.form-section-title h2,
+.bag-item-copy h3,.empty-bag h2,.order-confirmation h2{color:var(--wp-primary)}
+.bag-item-price,.summary-total strong,.checkout-mini-item strong{color:var(--wp-primary)}
+.remove-item{color:var(--wp-muted)}
+.commerce-primary{background:var(--wp-primary)}
+.commerce-primary:hover{background:var(--wp-primary-hover)}
+.empty-icon,.form-section-title>span,.payment-icon{background:var(--wp-primary-soft);color:var(--wp-primary)}
+.checkout-secure{color:var(--wp-secondary-strong)}
+.checkout-progress .done,.checkout-progress .active{color:var(--wp-secondary-strong)}
+.checkout-progress .done i,.checkout-progress .active i{background:var(--wp-secondary-soft);color:var(--wp-secondary-strong)}
+.field-grid input:focus,.field-grid textarea:focus{border-color:var(--wp-secondary);box-shadow:0 0 0 3px rgba(35,150,110,.10)}
+.payment-choice.selected{border-color:var(--wp-primary);background:#F4F6F8}
+.payment-choice.selected>i{border-color:var(--wp-primary)}
+.checkout-assurance,.confirmation-mark{background:var(--wp-secondary-soft);color:var(--wp-secondary-strong)}
+.checkout-error{color:var(--wp-danger)}
+
+/* Orders: emerald for completed progress, orange for attention, red for exceptions. */
+.orders-tabs button.active{color:var(--wp-primary);border-color:var(--wp-secondary)}
+.order-status{background:var(--wp-primary-soft);color:var(--wp-primary)}
+.order-status.confirmed,.order-status.processing,.order-status.shipped{background:#EEF1F5;color:#41516A}
+.order-status.delivered,.order-status.returned,.order-status.refunded{background:var(--wp-secondary-soft);color:var(--wp-secondary-strong)}
+.order-status.pending_payment,.order-status.disputed,.order-status.return_requested{background:var(--wp-accent-soft);color:#A75F1D}
+.order-status.cancelled{background:var(--wp-danger-soft);color:var(--wp-danger)}
+.order-card-total b,.order-card-bottom a,.delivery-estimate b,.detail-order-item strong{color:var(--wp-primary)}
+.tracking-panel{background:linear-gradient(120deg,#fff,#F5F7F7)}
+.tracking-icon{background:var(--wp-primary-soft);color:var(--wp-primary)}
+.tracking-step.complete:not(:last-child):after{background:var(--wp-secondary)}
+.tracking-step.complete .tracking-dot{background:var(--wp-secondary);border-color:var(--wp-secondary);color:#fff}
+.tracking-step.current .tracking-dot{border-color:var(--wp-primary);color:var(--wp-primary);box-shadow:0 0 0 5px var(--wp-primary-soft)}
+.delivery-confirmation{background:#F1F5F3;border-color:#DCEAE2}
+.dispute-panel{background:#FFF8EF;border-color:#F1DFC7}
+
+/* Customer account and Pay Later. */
+.account-welcome h1,.account-stat strong,.panel-title-row h2,.paylater-faq h2{color:var(--wp-primary)}
+.account-welcome h1 span{color:var(--wp-brand)}
+.account-avatar,.mini-avatar{background:linear-gradient(145deg,#EAF5EF,#F4F1EA);color:var(--wp-primary)}
+.avatar-check{background:var(--wp-secondary)}
+.account-side-link{color:var(--wp-text-secondary)}
+.account-side-link.active{background:var(--wp-primary-soft);color:var(--wp-primary)}
+.stat-icon.blue{background:var(--wp-primary-soft);color:var(--wp-primary)}
+.stat-icon.orange{background:var(--wp-accent-soft);color:var(--wp-accent-strong)}
+.stat-icon.green{background:var(--wp-secondary-soft);color:var(--wp-secondary-strong)}
+.account-stat .stat-status{color:var(--wp-secondary-strong)}
+.paylater-account-card,.paylater-hero{background:linear-gradient(115deg,#19263F 0%,#26394C 72%,#315348 100%);color:#fff}
+.paylater-account-copy .eyebrow,.paylater-hero .eyebrow{color:#BFD9CF}
+.paylater-account-copy p,.paylater-hero p{color:#E1E9E5}
+.paylater-account-card .account-primary,.paylater-hero .account-primary{background:#fff;color:var(--wp-primary)}
+.account-card-art,.paylater-hero-card{background:linear-gradient(135deg,#FFFFFF24,#FFFFFF0A)}
+.account-card-art i,.paylater-hero-card i{color:#F0B879}
+.account-primary{background:var(--wp-primary);color:#fff}
+.text-action{color:var(--wp-brand)}
+.address-icon,.settings-icon,.application-start-icon,.paylater-steps article>span{background:var(--wp-primary-soft);color:var(--wp-primary)}
+.switch input:checked+i{background:var(--wp-secondary)}
+.default-tag,.application-status.approved{background:var(--wp-secondary-soft);color:var(--wp-secondary-strong)}
+.application-status.pending{background:var(--wp-accent-soft);color:#A75F1D}
+.application-note{background:var(--wp-accent-soft);border-color:#F3DFC7}
+.application-note b{color:#A75F1D}
+.state-icon.approved{background:var(--wp-secondary-soft);color:var(--wp-secondary-strong)}
+.state-icon.pending{background:var(--wp-accent-soft);color:#A75F1D}
+
+/* Auth: navy action controls, emerald focus and small orange welcome marker. */
+.auth-panel-heading h2,.auth-form-intro h2{color:var(--wp-primary)}
+.auth-tabs button.active{color:var(--wp-primary)}
+.auth-form input:focus{border-color:var(--wp-secondary);box-shadow:0 0 0 3px rgba(35,150,110,.12)}
+.auth-check input{accent-color:var(--wp-secondary)}
+.auth-text-button{color:var(--wp-brand)}
+.auth-submit{background:var(--wp-primary);color:#fff}
+.auth-submit:hover{background:var(--wp-primary-hover)}
+.demo-code{background:var(--wp-secondary-soft);color:var(--wp-secondary-strong)}
+.auth-success-icon{background:var(--wp-secondary-soft);color:var(--wp-secondary-strong)}
+.auth-welcome-kicker i{background:var(--wp-accent)}
+.auth-next{background:#fff;color:var(--wp-primary)}
+.auth-back{color:var(--wp-primary)}
+.auth-error{color:var(--wp-danger)}
+
+/* Shared mobile dock — quiet surfaces, navy current item, emerald active marker. */
+.mobile-nav{background:rgba(255,255,255,.96);border-color:rgba(25,38,63,.10);box-shadow:0 12px 36px rgba(25,38,63,.12)}
+.mobile-nav a{color:#758092}
+.mobile-nav a.current{color:var(--wp-primary);background:#EEF1F5}
+.mobile-nav a.current:after{background:var(--wp-secondary)}
+.mobile-nav a.current>span{color:var(--wp-primary)}
+.mobile-cart-count{background:var(--wp-accent);color:#fff}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
