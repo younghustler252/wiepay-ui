@@ -25,7 +25,7 @@
 .auth-login-stage{position:relative;isolation:isolate;min-height:100svh;display:flex;align-items:center;justify-content:flex-end;padding:42px max(5vw,32px);overflow:hidden;background:#77756f url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=90') center/cover no-repeat}
 .auth-login-stage:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(8,12,18,.48),rgba(8,12,18,.1) 55%,rgba(8,12,18,.2))}
 .auth-login-header{position:absolute;top:28px;left:42px;right:42px;display:flex;align-items:center;justify-content:space-between}
-.auth-brand-dark img{filter:none}
+.auth-brand-dark img{filter:none}.auth-login-header .auth-brand img{filter:brightness(0) invert(1)}
 .auth-back{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid #ffffff77;border-radius:999px;background:#ffffffdd;color:#31405a;font:650 12px Inter;cursor:pointer}
 .auth-panel{width:min(440px,100%);padding:33px 36px 25px;border:1px solid #eceef2;border-radius:25px;background:#fff;box-shadow:0 24px 75px rgba(11,20,35,.22)}
 .auth-panel-heading .eyebrow,.auth-form-intro .eyebrow{font-size:9px;letter-spacing:.18em;color:#929aaa;font-weight:750}
