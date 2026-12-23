@@ -199,7 +199,7 @@
     form.addEventListener('submit',event=>{
       event.preventDefault();const data=Object.fromEntries(new FormData(form).entries());
       if(!data.name||!data.description||!data.email||!data.phone||!data.address){$('vendor-store-error').textContent='Complete the required store information.';return}
-      const updated={...store,...data};D.saveStore(updated);$('vendor-store-error').textContent='';D.toast('Store profile saved in this preview.');
+      const updated={...store,...data};D.saveStore(updated);try{const key='wiepay-vendor-session',session=JSON.parse(localStorage.getItem(key)||'null');if(session){session.storeName=updated.name;localStorage.setItem(key,JSON.stringify(session))}}catch{}$('vendor-store-error').textContent='';D.toast('Store profile saved in this preview.');
     });
   }
   document.addEventListener('DOMContentLoaded',()=>{
