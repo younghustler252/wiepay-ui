@@ -78,3 +78,21 @@ Open `index.html` in a modern browser. No build step or backend is required. Pro
 ## Brand asset
 
 The prototype references the existing WiePay logo from the production repository's phone-login branch.
+
+## Vendor experience prototype
+
+A separate vendor workspace is available under `vendor/`. It reuses the approved Inter / navy / emerald direction but has its own login, navigation and information architecture. It is not routed through the customer shell.
+
+- Vendor sign-in and sample vendor onboarding/review states.
+- Vendor dashboard with new orders, active fulfilment, catalogue and settlement overview.
+- Vendor order queue and order detail scoped to the vendor's own items and delivery group.
+- Vendor-managed fulfilment: accept, prepare, mark ready, dispatch and submit delivery evidence (recipient name, photo and sample recorded time).
+- Product catalogue management and inventory/stock updates.
+- Settlement visibility for protection period, eligible, dispute hold, reconciliation hold and settled states.
+- Store profile and dispatch settings.
+
+The vendor delivery preview follows the agreed pilot operating model: each store dispatches from its own location using its own rider, driver or logistics provider. The vendor submits the simple delivery evidence; evidence alone does not trigger customer delivery completion or settlement. No GPS or rider registration is included.
+
+Settlement views show order values and statuses only. The prototype does not calculate platform fees or net payouts. It reflects the approved default 7-day dispute-protection period after the valid delivery/customer-notification flow, subject to authorised admin configuration. Disputed or mismatched records remain on hold; no automatic financial adjustment or vendor-triggered settlement release is offered.
+
+Open `vendor/login.html` to inspect the vendor experience. Demo access: `vendor@example.com` / `WiePayVendor123!`. All states and records are local browser samples, not live vendor accounts, orders, payments or evidence submissions.
