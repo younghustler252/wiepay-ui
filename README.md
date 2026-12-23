@@ -7,13 +7,13 @@ A standalone customer-facing HTML/CSS/JavaScript prototype for exploring the Wie
 **Selected prototype typeface: Inter.** The customer prototype uses Inter throughout, with Manrope as a fallback. This is a prototype decision; the official production typography documentation has not yet been updated.
 
 - Bold and editorial typography hierarchy (Option C).
-- Colour-system experiment: deep navy is the primary action and text colour; emerald is the secondary/positive colour; warm orange is reserved for promotional accents; royal blue remains a supporting WiePay brand colour. Soft grey page surfaces and white cards keep the interface calm.
+- Approved prototype colour direction: deep navy is the primary action and text colour; emerald is the secondary/positive colour; warm orange is reserved for promotional accents; royal blue remains a supporting WiePay brand colour. Soft grey page surfaces and white cards keep the interface calm.
 - Reference-led styling: strongly rounded cards and controls, outlined icon treatments, and a fully pill-shaped floating mobile navigation dock.
 - Compact homepage hero and Pay Later promotional banner.
 
 ## Shared design system
 
-A shared `premium-system.css` layer establishes consistent Inter typography, readable text sizing, spacing, card and form treatments. The new `colour-system.css` is loaded last on every customer screen so the navy/emerald/orange colour roles stay consistent across the homepage, catalogue, product detail, bag, checkout, orders, account, Pay Later and authentication. Page structure and Option C typography remain unchanged.
+A shared `premium-system.css` layer establishes consistent Inter typography, readable text sizing, spacing, card and form treatments. The new `colour-system.css` is loaded last on every customer screen so the navy/emerald/orange colour roles stay consistent across the homepage, catalogue, product detail, bag, checkout, orders, account, saved items, Help & Support, Pay Later and authentication. Page structure and Option C typography remain unchanged.
 
 ## Colour roles
 
@@ -23,11 +23,11 @@ A shared `premium-system.css` layer establishes consistent Inter typography, rea
 - Royal blue `#173A8A`: supporting brand colour and selected links, no longer the default action colour.
 - Soft grey `#F7F8FA` and white: page canvas and content surfaces.
 
-This is a prototype-only visual experiment on `experiment/navy-emerald-colour-system`; the existing Option C branch remains unchanged.
+This is the approved customer-prototype visual baseline on `experiment/navy-emerald-colour-system`. It remains separate from production, and the original Option C branch is unchanged.
 
 ## Reusable customer shell
 
-`shared-shell.js` and `shared-shell.css` provide the shared customer header, desktop navigation and floating mobile dock for the shopping, catalogue, product, cart, orders and account experiences. The Category tab points to the homepage category section; cart and saved-item badges are updated by product and cart interactions. Saved products persist in the browser and can be managed from the Saved items screen. Signed-out visits to checkout, orders, order details, account and Pay Later are routed through the demo sign-in screen. Checkout and authentication keep focused layouts rather than showing the full shopping dock.
+`shared-shell.js` and `shared-shell.css` provide the shared customer header, desktop navigation and floating mobile dock for the shopping, catalogue, product, cart, orders and account experiences. The Category tab points to the homepage category section; the header includes Saved, Account and Cart shortcuts, with cart and saved-item badges updated by product and cart interactions. Saved products persist in the browser and can be managed from the Saved items screen. Signed-out visits to checkout, orders, order details, account and Pay Later are routed through the demo sign-in screen. Checkout and authentication keep focused layouts rather than showing the full shopping dock.
 
 ## Brand and icon system
 
@@ -36,7 +36,7 @@ All customer screens use the repository-local `wiepay-logo.png` asset for consis
 ## Current screens
 
 - Customer shopping homepage
-- Product discovery/listing with category filters, search, sorting and wishlist interaction
+- Product discovery/listing with category filters, search, sorting and wishlist interaction; homepage featured/price/rating sorting
 - Product detail with image thumbnails, colour and size selection, quantity controls, wishlist, add-to-bag interaction and working Description / Reviews / Delivery tabs
 - Shopping bag with quantity adjustment, item removal and order summary
 - Saved-items page with persistent wishlist actions, saved-item count, remove and add-to-bag controls
@@ -51,7 +51,7 @@ All customer screens use the repository-local `wiepay-logo.png` asset for consis
 
 ## Run locally
 
-Open `index.html` in a modern browser. No build step or backend is required. Product discovery is available from the homepage's Explore products links. Open `auth.html` to inspect the photo-led welcome step and sign-in flow.
+Open `index.html` in a modern browser. No build step or backend is required. Product discovery is available from the homepage's Explore products links. Open `auth.html` to inspect the photo-led welcome step and sign-in flow, or `saved.html` and `support.html` to inspect those customer screens.
 
 ## Demo access and preview states
 
