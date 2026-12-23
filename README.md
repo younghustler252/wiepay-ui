@@ -81,7 +81,7 @@ The prototype references the existing WiePay logo from the production repository
 
 ## Vendor experience prototype
 
-A separate vendor workspace is available under `vendor/`. It reuses the approved Inter / navy / emerald direction but has its own login, navigation and information architecture. It is not routed through the customer shell.
+A separate vendor workspace is available under `vendor/`. It reuses the approved Inter / navy / emerald direction but has its own vendor-specific sign-in entry screen, navigation and information architecture. In production, authentication remains centralised and role/tenant aware; the local sign-in here is only a prototype simulation. It is not routed through the customer shell.
 
 - Vendor sign-in and sample vendor onboarding/review states.
 - Vendor dashboard with new orders, active fulfilment, catalogue and settlement overview.
