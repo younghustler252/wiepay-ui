@@ -1,10 +1,115 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173A8A"><title>Sign in or create account — WiePay</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="styles-option-c.css"><link rel="stylesheet" href="premium-system.css"><link rel="stylesheet" href="auth.css"></head>
-<body class="inner-page auth-page"><div class="announcement">Welcome to a smarter way to shop.</div><header class="site-header auth-header"><a class="brand" href="index.html"><img src="wiepay-logo.png" alt="WiePay"></a><a class="back-to-bag" href="index.html"><i data-lucide="arrow-left"></i> Back to shopping</a></header>
-<main class="auth-main auth-experience"><section class="auth-visual" aria-label="Welcome to WiePay"><div class="auth-visual-top"><span class="auth-live-dot"></span><span>THE WIEPAY EXPERIENCE</span></div><div class="auth-visual-copy"><span class="auth-visual-kicker">SHOP WHAT YOU LOVE</span><h1>Good finds.<br><em>Better possibilities.</em></h1><p>Discover products you love, keep every order close and enjoy a simpler way to shop.</p><div class="auth-visual-bottom"><span class="auth-slide-mark"><i></i><i></i><i></i></span><span>01 — YOUR SHOPPING, REIMAGINED</span></div></div><div class="auth-visual-shade"></div></section><section class="auth-panel"><div class="auth-panel-heading"><span class="eyebrow">YOUR WIEPAY ACCOUNT</span><h2>Welcome back.</h2><p>Sign in to continue your shopping journey.</p></div><div class="auth-tabs" role="tablist" aria-label="Account access"><button type="button" class="active" data-auth-view="login">Sign in</button><button type="button" data-auth-view="register">Create account</button></div>
-<form id="login-form" class="auth-form"><label>Email address<input name="email" type="email" autocomplete="email" placeholder="Enter your email address" required></label><label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="6" required></label><div class="auth-form-row"><label class="auth-check"><input type="checkbox" name="remember"> Remember me</label><button type="button" class="auth-text-button" id="show-forgot">Forgot password?</button></div><p class="auth-error" id="login-error" role="alert"></p><button class="account-primary auth-submit" type="submit">Sign in <i data-lucide="arrow-right"></i></button><div class="auth-demo-note"><b>Explore the prototype</b><span>ada@example.com &nbsp;·&nbsp; WiePay123!</span></div><p class="auth-switch-copy">New to WiePay? <button type="button" class="auth-text-button" data-auth-view="register">Create an account</button></p></form>
-<form id="register-form" class="auth-form" hidden><span class="eyebrow">GET STARTED</span><h2>Create your account</h2><p>Just a few details to get started.</p><div class="auth-two-col"><label>First name<input name="firstName" autocomplete="given-name" placeholder="First name" required></label><label>Last name<input name="lastName" autocomplete="family-name" placeholder="Last name" required></label></div><label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label><label>Phone number<input name="phone" type="tel" autocomplete="tel" placeholder="+234 800 000 0000" required></label><label>Create password<input name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></label><label class="auth-check"><input type="checkbox" required> I agree to the sample terms and privacy notice.</label><p class="auth-error" id="register-error" role="alert"></p><button class="account-primary auth-submit" type="submit">Create account <i data-lucide="arrow-right"></i></button><p class="auth-switch-copy">Already have an account? <button type="button" class="auth-text-button" data-auth-view="login">Sign in</button></p></form>
-<form id="forgot-form" class="auth-form" hidden><span class="eyebrow">ACCOUNT RECOVERY</span><h2>Reset your password</h2><p>Enter your email address to continue.</p><label>Email address<input name="email" type="email" placeholder="you@example.com" required></label><p class="auth-error" id="forgot-message" role="status"></p><label id="reset-password-wrap" hidden>New password<input id="reset-password" type="password" minlength="8" placeholder="Choose a new password"></label><button class="account-primary auth-submit" id="forgot-submit" type="submit">Continue <i data-lucide="arrow-right"></i></button><p class="auth-switch-copy"><button type="button" class="auth-text-button" data-auth-view="login">Back to sign in</button></p></form>
-<section id="verify-panel" class="auth-form" hidden><span class="eyebrow">EMAIL VERIFICATION</span><h2>Verify your email</h2><p>Enter the sample verification code to complete registration.</p><div class="demo-code">123456</div><label>Verification code<input id="verification-code" inputmode="numeric" maxlength="6" placeholder="6-digit code" required></label><p class="auth-error" id="verify-error" role="alert"></p><button class="account-primary auth-submit" id="verify-button" type="button">Verify and continue <i data-lucide="arrow-right"></i></button></section>
-<section id="auth-success" class="auth-form auth-success" hidden><span class="auth-success-icon"><i data-lucide="check"></i></span><span class="eyebrow">YOU'RE SIGNED IN</span><h2 id="auth-success-title">Welcome to WiePay.</h2><p id="auth-success-copy">Your sample session is active in this browser.</p><a class="account-primary auth-submit" href="account.html">Go to my account <i data-lucide="arrow-right"></i></a><button type="button" class="auth-text-button" id="sign-out">Sign out of demo account</button></section><p class="auth-disclaimer">Prototype experience only. No real account, email or payment is created.</p></section></main><script src="auth.js"></script><script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script><script>if(window.lucide){window.lucide.createIcons({attrs:{'stroke-width':1.8}})}</script></body></html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173A8A">
+<title>Sign in or create account — WiePay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles-option-c.css">
+<link rel="stylesheet" href="premium-system.css">
+<link rel="stylesheet" href="auth.css">
+</head>
+<body class="inner-page auth-page">
+<header class="auth-header">
+  <a class="auth-brand" href="index.html" aria-label="WiePay home"><img src="wiepay-logo.png" alt="WiePay"></a>
+  <a class="auth-header-link" href="products.html">Explore the store <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+</header>
+<main class="auth-main">
+  <section class="auth-visual" aria-label="Welcome to WiePay">
+    <div class="auth-visual-top">
+      <span class="auth-live-dot"></span>
+      <span>THE WIEPAY EXPERIENCE</span>
+      <span class="auth-slide-count">01 <i></i> 03</span>
+    </div>
+    <div class="auth-visual-copy">
+      <span class="auth-visual-kicker">GOOD FINDS START HERE</span>
+      <h1>Make room for<br><em>better finds.</em></h1>
+      <p>Discover everyday favourites, shop from stores you love and keep every order close — all in one place.</p>
+      <div class="auth-hero-actions">
+        <a class="auth-hero-primary" href="#auth-access">Continue <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+        <a class="auth-hero-secondary" href="products.html">Explore first</a>
+      </div>
+      <div class="auth-visual-bottom">
+        <span class="auth-slide-mark"><i></i><i></i><i></i></span>
+        <span>YOUR SHOPPING, ON YOUR TERMS</span>
+      </div>
+    </div>
+    <div class="auth-visual-shade"></div>
+  </section>
+
+  <section class="auth-panel" id="auth-access">
+    <div class="auth-panel-heading">
+      <span class="eyebrow">YOUR WIEPAY ACCOUNT</span>
+      <h2>Welcome to WiePay.</h2>
+      <p>Sign in to pick up where you left off.</p>
+    </div>
+    <div class="auth-tabs" role="tablist" aria-label="Account access">
+      <button type="button" class="active" data-auth-view="login" role="tab" aria-selected="true">Sign in</button>
+      <button type="button" data-auth-view="register" role="tab" aria-selected="false">Create account</button>
+    </div>
+
+    <form id="login-form" class="auth-form">
+      <label>Email address<input name="email" type="email" autocomplete="email" placeholder="Enter your email address" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="6" required></label>
+      <div class="auth-form-row">
+        <label class="auth-check"><input type="checkbox" name="remember"> Remember me</label>
+        <button type="button" class="auth-text-button" id="show-forgot">Forgot password?</button>
+      </div>
+      <p class="auth-error" id="login-error" role="alert"></p>
+      <button class="auth-submit" type="submit">Sign in <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+      <div class="auth-demo-note"><b>Just exploring?</b><span>Demo sign-in: <strong>ada@example.com</strong> · <strong>WiePay123!</strong></span></div>
+      <p class="auth-switch-copy">New to WiePay? <button type="button" class="auth-text-button" data-auth-view="register">Create an account</button></p>
+    </form>
+
+    <form id="register-form" class="auth-form" hidden>
+      <div class="auth-form-intro"><span class="eyebrow">GET STARTED</span><h2>Create your account</h2><p>A few details to start your WiePay journey.</p></div>
+      <div class="auth-two-col">
+        <label>First name<input name="firstName" autocomplete="given-name" placeholder="First name" required></label>
+        <label>Last name<input name="lastName" autocomplete="family-name" placeholder="Last name" required></label>
+      </div>
+      <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+      <label>Phone number<input name="phone" type="tel" autocomplete="tel" placeholder="+234 800 000 0000" required></label>
+      <label>Create password<input name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></label>
+      <label class="auth-check auth-terms"><input type="checkbox" required> I agree to the sample terms and privacy notice.</label>
+      <p class="auth-error" id="register-error" role="alert"></p>
+      <button class="auth-submit" type="submit">Create account <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+      <p class="auth-switch-copy">Already have an account? <button type="button" class="auth-text-button" data-auth-view="login">Sign in</button></p>
+    </form>
+
+    <form id="forgot-form" class="auth-form" hidden>
+      <div class="auth-form-intro"><span class="eyebrow">ACCOUNT RECOVERY</span><h2>Reset your password</h2><p>Enter your email, then choose a new password for this demo account.</p></div>
+      <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+      <label id="reset-password-wrap" hidden>New password<input id="reset-password" type="password" minlength="8" placeholder="Choose a new password"></label>
+      <p class="auth-error" id="forgot-message" role="status"></p>
+      <button class="auth-submit" id="forgot-submit" type="submit">Continue <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+      <p class="auth-switch-copy"><button type="button" class="auth-text-button" data-auth-view="login">Back to sign in</button></p>
+    </form>
+
+    <section id="verify-panel" class="auth-form" hidden>
+      <div class="auth-form-intro"><span class="eyebrow">EMAIL VERIFICATION</span><h2>Verify your email</h2><p>Enter the sample verification code to complete registration.</p></div>
+      <div class="demo-code"><span>YOUR DEMO CODE</span><b>123456</b></div>
+      <label>Verification code<input id="verification-code" inputmode="numeric" maxlength="6" placeholder="6-digit code" required></label>
+      <p class="auth-error" id="verify-error" role="alert"></p>
+      <button class="auth-submit" id="verify-button" type="button">Verify and continue <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+    </section>
+
+    <section id="auth-success" class="auth-form auth-success" hidden>
+      <span class="auth-success-icon"><i data-lucide="check" aria-hidden="true"></i></span>
+      <span class="eyebrow">YOU'RE SIGNED IN</span>
+      <h2 id="auth-success-title">Welcome to WiePay.</h2>
+      <p id="auth-success-copy">Your sample session is active in this browser.</p>
+      <a class="auth-submit" href="account.html">Go to my account <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+      <button type="button" class="auth-text-button" id="sign-out">Sign out of demo account</button>
+    </section>
+    <p class="auth-disclaimer">Prototype experience only. No real account, email or payment is created.</p>
+  </section>
+</main>
+<script src="auth.js"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script>if(window.lucide){window.lucide.createIcons({attrs:{'stroke-width':1.8}})}</script>
+</body>
+</html>
