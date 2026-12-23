@@ -10,7 +10,7 @@
 .auth-visual-top{display:flex;align-items:center;gap:11px;font-size:10px;letter-spacing:.19em;font-weight:750;color:#fff}
 .auth-live-dot{width:9px;height:9px;background:#b9e96c;border-radius:50%;box-shadow:0 0 0 5px #b9e96c25}
 .auth-slide-count{margin-left:auto;font-size:11px;letter-spacing:.05em}.auth-slide-count i{display:inline-block;width:24px;height:1px;background:#ffffffa8;vertical-align:middle;margin:0 7px}
-.auth-visual-copy{max-width:690px;padding-right:440px}
+.auth-visual-copy{max-width:720px;padding-right:0}
 .auth-visual-kicker{font-size:10px;letter-spacing:.2em;font-weight:750;color:#f0f3f9}
 .auth-visual-copy h1{font-size:clamp(58px,6.2vw,88px);line-height:.96;letter-spacing:-.078em;font-weight:600;margin:19px 0 17px;color:#fff}
 .auth-visual-copy h1 em{font-style:normal;color:#fff}
