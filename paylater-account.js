@@ -1,20 +1,15 @@
 
 (()=> {
   const LEDGER_KEY='wiepay-prototype-paylater-ledger';
-  const DEMO_LIMIT=250000,PARTS=4,INTERVAL_DAYS=14;
+  const DEMO_LIMIT=250000,DEMO_DUE_DAYS=14;
   const read=()=>{try{return JSON.parse(localStorage.getItem(LEDGER_KEY)||'null')}catch{return null}};
   const write=(data)=>localStorage.setItem(LEDGER_KEY,JSON.stringify(data));
   const money=(amount)=>'₦'+Math.round(Number(amount)||0).toLocaleString('en-NG');
   const dateLabel=(value)=>new Date(value).toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'});
-  const base=()=>({creditLimit:DEMO_LIMIT,purchases:[],installments:[]});
+  const base=()=>({creditLimit:DEMO_LIMIT,purchases:[],installments:[],accountStatus:'active'});
   function newSchedule(purchase){
     const amount=Math.round(Number(purchase.amount)||0);
-    const part=Math.floor(amount/PARTS);
-    let assigned=0;
-    return Array.from({length:PARTS},(_,i)=>{
-      const share=i===PARTS-1?amount-assigned:part;assigned+=share;
-      return {id:purchase.id+'-R'+(i+1),purchaseId:purchase.id,orderId:purchase.orderId,number:i+1,totalParts:PARTS,amount:share,paidAmount:0,dueAt:new Date(new Date(purchase.createdAt).getTime()+(i+1)*INTERVAL_DAYS*86400000).toISOString(),status:'upcoming'};
-    });
+    return [{id:purchase.id+'-R1',purchaseId:purchase.id,orderId:purchase.orderId,number:1,totalParts:1,amount:amount,paidAmount:0,dueAt:new Date(new Date(purchase.createdAt).getTime()+DEMO_DUE_DAYS*86400000).toISOString(),status:'upcoming'}];
   }
   function ledger(){return read()||base()}
   function savePurchase(order){
@@ -36,7 +31,7 @@
     l.installments.forEach(x=>{
       const purchase=l.purchases.find(p=>p.id===x.purchaseId);
       x.status='upcoming';x.paidAmount=0;
-      if(purchase)x.dueAt=new Date(new Date(purchase.createdAt).getTime()+x.number*INTERVAL_DAYS*86400000).toISOString();
+      if(purchase)x.dueAt=new Date(new Date(purchase.createdAt).getTime()+DEMO_DUE_DAYS*86400000).toISOString();
     });
     l.purchases.forEach(p=>p.status='active');
     l.accountStatus=name==='restricted'?'restricted':'active';
@@ -74,12 +69,12 @@
       const labels={upcoming:'Upcoming',paid:'Paid',paid_early:'Paid early',failed:'Payment failed',partial:'Partially paid',overdue:'Overdue',refunded:'Refunded'};
       let action='';
       if(['upcoming','failed','overdue','partial'].includes(x.status)&&due>0)action='<button type="button" class="paylater-installment-action" data-pay-now="'+x.id+'">'+(x.status==='upcoming'?'Simulate early payment':x.status==='failed'?'Retry payment':x.status==='partial'?'Pay remaining':'Simulate payment')+'</button>';
-      return '<div class="paylater-installment"><div class="paylater-installment-main"><b>Repayment '+x.number+' of '+x.totalParts+'</b><small>Order '+x.orderId+' · '+(x.status==='paid_early'?'Paid early':x.status==='paid'?'Paid '+dateLabel(x.paidAt||x.dueAt):x.status==='refunded'?'Cancelled after refund':'Due '+dateLabel(x.dueAt))+'</small><span class="paylater-state '+x.status+'">'+labels[x.status]+'</span></div><div class="paylater-installment-side"><strong>'+money(due>0?due:x.amount)+'</strong>'+action+'</div></div>';
+      return '<div class="paylater-installment"><div class="paylater-installment-main"><b>Repayment for '+x.orderId+'</b><small>Order '+x.orderId+' · '+(x.status==='paid_early'?'Paid early':x.status==='paid'?'Paid '+dateLabel(x.paidAt||x.dueAt):x.status==='refunded'?'Cancelled after refund':'Due '+dateLabel(x.dueAt))+'</small><span class="paylater-state '+x.status+'">'+labels[x.status]+'</span></div><div class="paylater-installment-side"><strong>'+money(due>0?due:x.amount)+'</strong>'+action+'</div></div>';
     }).join(''):'<p class="profile-journey-note">Your repayment schedule will appear here after a sample Pay Later purchase.</p>';
     if(!purchases.length){
       host.innerHTML='<div class="paylater-ledger-heading"><div><span class="eyebrow">ACCOUNT ACTIVITY</span><h3>Your Pay Later activity</h3><p>Review purchases and repayment examples in one place.</p></div></div><div class="paylater-ledger-empty"><div><h4>No Pay Later purchases yet</h4><p>Use a sample purchase to preview the account balance, repayment schedule and customer repayment states.</p></div><button type="button" class="account-primary" id="load-paylater-sample">Load sample purchase</button></div><p class="paylater-ledger-disclaimer">Illustrative account limit and sample schedule only. This preview does not define a WiePay credit offer or repayment terms.</p>';
     }else{
-      host.innerHTML=(l.accountStatus==='restricted'?'<div class="profile-required-card"><div><h3>Pay Later temporarily unavailable</h3><p>This sample account is restricted in this scenario. New Pay Later purchases are blocked in the checkout preview until the sample restriction is cleared.</p></div><span class="application-status">Restricted</span></div>':'')+'<div class="paylater-ledger-heading"><div><span class="eyebrow">ACCOUNT ACTIVITY</span><h3>Purchases & repayments</h3><p>See your sample credit activity and repayment progress.</p></div><span class="application-status approved">Preview account</span></div><div class="paylater-ledger-layout"><section class="paylater-ledger-card"><h4>Repayment schedule</h4>'+scheduleMarkup+'</section><section class="paylater-ledger-card"><h4>Pay Later purchases</h4>'+purchaseMarkup+'<div class="profile-journey-note">Paid so far: <b>'+money(paid)+'</b><br>Outstanding: <b>'+money(outstanding)+'</b></div></section></div><div class="paylater-preview-controls"><select id="paylater-preview-scenario" aria-label="Choose a repayment scenario"><option value="current">Upcoming repayments</option><option value="paid">Successful repayment</option><option value="failed">Failed payment</option><option value="partial">Partial repayment</option><option value="overdue">Overdue repayment</option><option value="early">Early repayment</option><option value="refunded">Purchase refunded</option><option value="restricted">Account temporarily restricted</option></select><button type="button" id="apply-paylater-scenario">Preview scenario</button><button type="button" id="add-another-paylater-sample" class="text-action" '+(l.accountStatus==='restricted'?'disabled':'')+'>Add another sample purchase</button></div><p class="paylater-ledger-disclaimer">Sample-only scenario controls. The four equal parts and 14-day spacing are sample interface data only; they do not change the repayment terms already approved for WiePay. Payment actions do not move money or contact a payment provider.</p>';
+      host.innerHTML=(l.accountStatus==='restricted'?'<div class="profile-required-card"><div><h3>Pay Later temporarily unavailable</h3><p>This sample account is restricted in this scenario. New Pay Later purchases are blocked in the checkout preview until the sample restriction is cleared.</p></div><span class="application-status">Restricted</span></div>':'')+'<div class="paylater-ledger-heading"><div><span class="eyebrow">ACCOUNT ACTIVITY</span><h3>Purchases & repayments</h3><p>See your sample credit activity and repayment progress.</p></div><span class="application-status approved">Preview account</span></div><div class="paylater-ledger-layout"><section class="paylater-ledger-card"><h4>Repayment schedule</h4>'+scheduleMarkup+'</section><section class="paylater-ledger-card"><h4>Pay Later purchases</h4>'+purchaseMarkup+'<div class="profile-journey-note">Paid so far: <b>'+money(paid)+'</b><br>Outstanding: <b>'+money(outstanding)+'</b></div></section></div><div class="paylater-preview-controls"><select id="paylater-preview-scenario" aria-label="Choose a repayment scenario"><option value="current">Upcoming repayments</option><option value="paid">Successful repayment</option><option value="failed">Failed payment</option><option value="partial">Partial repayment</option><option value="overdue">Overdue repayment</option><option value="early">Early repayment</option><option value="refunded">Purchase refunded</option><option value="restricted">Account temporarily restricted</option></select><button type="button" id="apply-paylater-scenario">Preview scenario</button><button type="button" id="add-another-paylater-sample" class="text-action" '+(l.accountStatus==='restricted'?'disabled':'')+'>Add another sample purchase</button></div><p class="paylater-ledger-disclaimer">Sample-only scenario controls. The sample due date is display data only; it does not change the salary-based repayment terms already approved for WiePay. Payment actions do not move money or contact a payment provider.</p>';
     }
     const load=document.getElementById('load-paylater-sample');
     if(load)load.addEventListener('click',loadSample);
