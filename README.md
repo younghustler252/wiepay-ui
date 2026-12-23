@@ -7,13 +7,23 @@ A standalone customer-facing HTML/CSS/JavaScript prototype for exploring the Wie
 **Selected prototype typeface: Inter.** The customer prototype uses Inter throughout, with Manrope as a fallback. This is a prototype decision; the official production typography documentation has not yet been updated.
 
 - Bold and editorial typography hierarchy (Option C).
-- Approved WiePay palette: royal blue, orange accents, deep navy and soft neutral surfaces.
+- Colour-system experiment: deep navy is the primary action and text colour; emerald is the secondary/positive colour; warm orange is reserved for promotional accents; royal blue remains a supporting WiePay brand colour. Soft grey page surfaces and white cards keep the interface calm.
 - Reference-led styling: strongly rounded cards and controls, outlined icon treatments, and a fully pill-shaped floating mobile navigation dock.
 - Compact homepage hero and Pay Later promotional banner.
 
 ## Shared design system
 
-A shared `premium-system.css` layer is loaded after the page-specific stylesheets on every customer screen. It establishes consistent Inter typography, readable text sizing, spacing, card and form treatments, and responsive rules across the homepage, catalogue, product detail, bag, checkout, orders, account and Pay Later screens. Existing page-specific styles remain in place beneath this shared layer.
+A shared `premium-system.css` layer establishes consistent Inter typography, readable text sizing, spacing, card and form treatments. The new `colour-system.css` is loaded last on every customer screen so the navy/emerald/orange colour roles stay consistent across the homepage, catalogue, product detail, bag, checkout, orders, account, Pay Later and authentication. Page structure and Option C typography remain unchanged.
+
+## Colour roles
+
+- Navy `#19263F`: primary buttons, key headings, high-priority actions and dominant interface elements.
+- Emerald `#23966E`: secondary emphasis, active/progress states and positive outcomes.
+- Warm orange `#E99545`: small promotional details, savings and selected brand highlights only.
+- Royal blue `#173A8A`: supporting brand colour and selected links, no longer the default action colour.
+- Soft grey `#F7F8FA` and white: page canvas and content surfaces.
+
+This is a prototype-only visual experiment on `experiment/navy-emerald-colour-system`; the existing Option C branch remains unchanged.
 
 ## Reusable customer shell
 
