@@ -37,9 +37,10 @@ All customer screens use the repository-local `wiepay-logo.png` asset for consis
 
 - Customer shopping homepage
 - Product discovery/listing with category filters, search, sorting and wishlist interaction
-- Product detail with image thumbnails, colour and size selection, quantity controls, wishlist and add-to-bag interaction
+- Product detail with image thumbnails, colour and size selection, quantity controls, wishlist, add-to-bag interaction and working Description / Reviews / Delivery tabs
 - Shopping bag with quantity adjustment, item removal and order summary
 - Saved-items page with persistent wishlist actions, saved-item count, remove and add-to-bag controls
+- Help & Support centre with searchable FAQs and a local sample support-request form
 - Customer account overview with editable profile details, saved delivery address, persistent notification preference, sign-out and wallet summary
 - Customer authentication journey with a full-screen, photo-led welcome step (Next / Skip), then sign-in, registration, simulated email verification, password recovery and sign-out
 - Pay Later information and application journey with local document preview, pending review, simulated approval/rejection, reapplication and an illustrative active account; an approved demo application unlocks Pay Later at checkout
@@ -56,6 +57,8 @@ Open `index.html` in a modern browser. No build step or backend is required. Pro
 
 - Demo sign-in: `ada@example.com` / `WiePay123!`
 - Registration verification code: `123456`
+- Password reset from Account uses the same local demo recovery flow.
+- Saved items and support requests are stored in this browser only.
 - Order history seeds examples across the lifecycle the first time it is opened in a browser profile.
 - Order detail controls simulate payment, fulfilment, delivery, return and refund changes.
 - Saved items persist under the local browser wishlist store and can be added to the shopping bag.
@@ -69,7 +72,7 @@ Open `index.html` in a modern browser. No build step or backend is required. Pro
 - No production PHP, authentication, checkout, BNPL eligibility, payment, or order logic is included. Authentication and all account/credit states are simulated locally.
 - Product listings, prices, ratings, seller information and product attributes are illustrative sample content.
 - Cart, checkout, order history and delivery interactions are local prototype demonstrations only; no real payment, eligibility check, fulfilment event, dispute submission, or order submission occurs.
-- Account profile edits, saved address, notification preference and Pay Later application status are local browser demonstrations only.
+- Account profile edits, saved address, notification preference, sign-out and Pay Later application status are local browser demonstrations only. Saved items and support requests are also local-only.
 - The prototype is not a production-ready commerce application.
 
 ## Brand asset
