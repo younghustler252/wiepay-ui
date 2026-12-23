@@ -26,7 +26,7 @@ All customer screens use the repository-local `wiepay-logo.png` asset for consis
 - Product detail with image thumbnails, colour and size selection, quantity controls, wishlist and add-to-bag interaction
 - Shopping bag with quantity adjustment, item removal and order summary
 - Customer account overview with editable profile details, saved delivery address, security preferences and wallet summary
-- Customer authentication screens for sign-in, registration, simulated email verification, password recovery and sign-out
+- Customer authentication journey with a full-screen, photo-led welcome step (Next / Skip), then sign-in, registration, simulated email verification, password recovery and sign-out
 - Pay Later information and application journey with document-step preview, pending review, simulated approval/rejection and an illustrative active account
 - Customer order history seeded with examples across payment pending, confirmed, processing, shipped, delivered, cancelled, disputed, return-requested, returned and refunded states; order detail, tracking, acknowledgement and issue-reporting
 - Checkout with contact details, delivery address, online payment / eligibility-gated Pay Later selection, and a non-transactional order review
