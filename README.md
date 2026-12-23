@@ -15,6 +15,10 @@ A standalone customer-facing HTML/CSS/JavaScript prototype for exploring the Wie
 
 A shared `premium-system.css` layer is loaded after the page-specific stylesheets on every customer screen. It establishes consistent Inter typography, readable text sizing, spacing, card and form treatments, and responsive rules across the homepage, catalogue, product detail, bag, checkout, orders, account and Pay Later screens. Existing page-specific styles remain in place beneath this shared layer.
 
+## Reusable customer shell
+
+`shared-shell.js` and `shared-shell.css` provide the shared customer header, desktop navigation and floating mobile dock for the shopping, catalogue, product, cart, orders and account experiences. The Category tab points to the homepage category section; the cart badge is updated by homepage, product-detail and cart interactions. Signed-out visits to checkout, orders, order details, account and Pay Later are routed through the demo sign-in screen. Checkout and authentication keep focused layouts rather than showing the full shopping dock.
+
 ## Brand and icon system
 
 All customer screens use the repository-local `wiepay-logo.png` asset for consistent branding. Interface symbols have been replaced with Lucide icons using a consistent stroke weight, including navigation, search, account, cart, wishlist, delivery and status affordances. The Pay Later card artwork also uses the WiePay logo. Lucide is loaded from a pinned CDN release; dynamic wishlist and empty-bag states render the same icon set.
@@ -35,7 +39,15 @@ All customer screens use the repository-local `wiepay-logo.png` asset for consis
 
 ## Run locally
 
-Open index.html in a modern browser. No build step or backend is required. Product discovery is available from the homepage's Explore products links.
+Open `index.html` in a modern browser. No build step or backend is required. Product discovery is available from the homepage's Explore products links. Open `auth.html` to inspect the photo-led welcome step and sign-in flow.
+
+## Demo access and preview states
+
+- Demo sign-in: `ada@example.com` / `WiePay123!`
+- Registration verification code: `123456`
+- Order history seeds examples across the lifecycle the first time it is opened in a browser profile.
+- Order detail controls simulate payment, fulfilment, delivery, return and refund changes.
+- Pay Later review controls simulate pending, approval, rejection and reapplication states.
 
 ## Important boundaries
 
