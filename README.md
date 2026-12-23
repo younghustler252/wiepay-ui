@@ -41,11 +41,11 @@ All customer screens use the repository-local `wiepay-logo.png` asset for consis
 - Shopping bag with quantity adjustment, item removal and order summary
 - Saved-items page with persistent wishlist actions, saved-item count, remove and add-to-bag controls
 - Help & Support centre with searchable FAQs and a local sample support-request form
-- Customer account overview with editable profile details, saved delivery address, persistent notification preference, sign-out and wallet summary
+- Customer account overview with editable profile details, delivery address, persistent notification preference, sign-out and wallet summary; new customers see a profile-completion checklist before Pay Later application
 - Customer authentication journey with a full-screen, photo-led welcome step (Next / Skip), then sign-in, registration, simulated email verification, password recovery and sign-out
-- Pay Later information and application journey with local document preview, pending review, simulated approval/rejection, reapplication and an illustrative active account; an approved demo application unlocks Pay Later at checkout
-- Customer order history seeded with examples across payment pending, confirmed, processing, shipped, delivered, cancelled, disputed, return-requested, returned and refunded states; order detail, tracking, acknowledgement and issue-reporting
-- Checkout with contact details, delivery address, online payment / eligibility-gated Pay Later selection, and a non-transactional order review
+- Pay Later application and account journey with a profile-completion gate, local document preview, pending review, simulated approval/rejection/reapplication, available-credit summary, purchase ledger, repayment schedule, successful/failed/partial/early/overdue/refunded repayment states and a restricted-account preview; an approved, unrestricted demo account unlocks Pay Later at checkout
+- Customer order history seeded with examples across payment pending, confirmed, processing, shipped, delivered, cancelled, disputed, return-requested, returned and refunded states; includes one checkout split into separate vendor delivery groups with independent progress under one customer order
+- Checkout with contact details, delivery address, online payment / eligibility-gated Pay Later selection, multi-store delivery explanation and a non-transactional order review
 - Responsive customer navigation aligned to Home, Categories, Cart, Orders and Account
 - Pay Later promotional entry point
 
@@ -62,17 +62,17 @@ Open `index.html` in a modern browser. No build step or backend is required. Pro
 - Order history seeds examples across the lifecycle the first time it is opened in a browser profile.
 - Order detail controls simulate payment, fulfilment, delivery, return and refund changes.
 - Saved items persist under the local browser wishlist store and can be added to the shopping bag.
-- Simulated Pay Later approval unlocks the Pay Later payment option at checkout; the resulting order is labelled with the selected payment method.
+- Simulated Pay Later approval unlocks the Pay Later payment option at checkout; approved purchases are reflected in the local credit ledger and sample repayment schedule. A restricted preview account is blocked from choosing Pay Later at checkout.
 - Account profile/address edits and notification preference persist locally; customers can sign out from Account.
-- Pay Later review controls simulate pending, approval, rejection and reapplication states.
+- Pay Later review controls simulate pending, approval, rejection and reapplication. The account page can load a sample purchase and preview successful, failed, partial, early, overdue and refund repayment outcomes, plus a temporarily restricted account. These controls never process a real repayment.
 
 ## Important boundaries
 
 - This repository is a visual and interaction reference only, separate from the production wiepay repository.
 - No production PHP, authentication, checkout, BNPL eligibility, payment, or order logic is included. Authentication and all account/credit states are simulated locally.
 - Product listings, prices, ratings, seller information and product attributes are illustrative sample content.
-- Cart, checkout, order history and delivery interactions are local prototype demonstrations only; no real payment, eligibility check, fulfilment event, dispute submission, or order submission occurs.
-- Account profile edits, saved address, notification preference, sign-out and Pay Later application status are local browser demonstrations only. Saved items and support requests are also local-only.
+- Cart, checkout, order history and delivery interactions are local prototype demonstrations only; no real payment, eligibility check, fulfilment event, dispute submission, repayment, or order submission occurs. Multi-vendor delivery groups and their statuses are illustrative customer-facing examples.
+- Account profile edits, profile completion, saved address, notification preference, sign-out, Pay Later application, sample credit ledger and repayment scenarios are local browser demonstrations only. Repayment amounts, split and dates are sample UI data and do not amend the approved WiePay terms. Saved items and support requests are also local-only.
 - The prototype is not a production-ready commerce application.
 
 ## Brand asset
