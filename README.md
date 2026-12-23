@@ -27,7 +27,7 @@ This is a prototype-only visual experiment on `experiment/navy-emerald-colour-sy
 
 ## Reusable customer shell
 
-`shared-shell.js` and `shared-shell.css` provide the shared customer header, desktop navigation and floating mobile dock for the shopping, catalogue, product, cart, orders and account experiences. The Category tab points to the homepage category section; the cart badge is updated by homepage, product-detail and cart interactions. Signed-out visits to checkout, orders, order details, account and Pay Later are routed through the demo sign-in screen. Checkout and authentication keep focused layouts rather than showing the full shopping dock.
+`shared-shell.js` and `shared-shell.css` provide the shared customer header, desktop navigation and floating mobile dock for the shopping, catalogue, product, cart, orders and account experiences. The Category tab points to the homepage category section; cart and saved-item badges are updated by product and cart interactions. Saved products persist in the browser and can be managed from the Saved items screen. Signed-out visits to checkout, orders, order details, account and Pay Later are routed through the demo sign-in screen. Checkout and authentication keep focused layouts rather than showing the full shopping dock.
 
 ## Brand and icon system
 
@@ -39,9 +39,10 @@ All customer screens use the repository-local `wiepay-logo.png` asset for consis
 - Product discovery/listing with category filters, search, sorting and wishlist interaction
 - Product detail with image thumbnails, colour and size selection, quantity controls, wishlist and add-to-bag interaction
 - Shopping bag with quantity adjustment, item removal and order summary
-- Customer account overview with editable profile details, saved delivery address, security preferences and wallet summary
+- Saved-items page with persistent wishlist actions, saved-item count, remove and add-to-bag controls
+- Customer account overview with editable profile details, saved delivery address, persistent notification preference, sign-out and wallet summary
 - Customer authentication journey with a full-screen, photo-led welcome step (Next / Skip), then sign-in, registration, simulated email verification, password recovery and sign-out
-- Pay Later information and application journey with document-step preview, pending review, simulated approval/rejection and an illustrative active account
+- Pay Later information and application journey with local document preview, pending review, simulated approval/rejection, reapplication and an illustrative active account; an approved demo application unlocks Pay Later at checkout
 - Customer order history seeded with examples across payment pending, confirmed, processing, shipped, delivered, cancelled, disputed, return-requested, returned and refunded states; order detail, tracking, acknowledgement and issue-reporting
 - Checkout with contact details, delivery address, online payment / eligibility-gated Pay Later selection, and a non-transactional order review
 - Responsive customer navigation aligned to Home, Categories, Cart, Orders and Account
@@ -57,6 +58,9 @@ Open `index.html` in a modern browser. No build step or backend is required. Pro
 - Registration verification code: `123456`
 - Order history seeds examples across the lifecycle the first time it is opened in a browser profile.
 - Order detail controls simulate payment, fulfilment, delivery, return and refund changes.
+- Saved items persist under the local browser wishlist store and can be added to the shopping bag.
+- Simulated Pay Later approval unlocks the Pay Later payment option at checkout; the resulting order is labelled with the selected payment method.
+- Account profile/address edits and notification preference persist locally; customers can sign out from Account.
 - Pay Later review controls simulate pending, approval, rejection and reapplication states.
 
 ## Important boundaries
