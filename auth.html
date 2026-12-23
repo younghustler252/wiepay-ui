@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#173A8A">
-<title>Sign in or create account — WiePay</title>
+<title>Welcome to WiePay — Sign in</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,46 +13,42 @@
 <link rel="stylesheet" href="premium-system.css">
 <link rel="stylesheet" href="auth.css">
 </head>
-<body class="inner-page auth-page">
-<header class="auth-header">
-  <a class="auth-brand" href="index.html" aria-label="WiePay home"><img src="wiepay-logo.png" alt="WiePay"></a>
-  <a class="auth-header-link" href="products.html">Explore the store <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
-</header>
-<main class="auth-main">
-  <section class="auth-visual" aria-label="Welcome to WiePay">
-    <div class="auth-visual-top">
-      <span class="auth-live-dot"></span>
-      <span>THE WIEPAY EXPERIENCE</span>
-      <span class="auth-slide-count">01 <i></i> 03</span>
+<body class="auth-page">
+<section class="auth-welcome" id="auth-welcome" aria-label="Welcome to WiePay">
+  <div class="auth-welcome-shade"></div>
+  <header class="auth-welcome-header">
+    <a class="auth-brand" href="index.html" aria-label="WiePay home"><img src="wiepay-logo.png" alt="WiePay"></a>
+    <span class="auth-welcome-index">01 <i></i> 03</span>
+  </header>
+  <div class="auth-welcome-content">
+    <span class="auth-welcome-kicker"><i></i> THE WIEPAY EXPERIENCE</span>
+    <h1>Make room for<br><em>better finds.</em></h1>
+    <p>Discover pieces you'll love, shop from stores you trust and enjoy a simpler way to get what you need.</p>
+    <div class="auth-welcome-actions">
+      <button type="button" class="auth-next" id="auth-next">Next <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+      <a class="auth-skip" id="auth-skip" href="products.html">Skip</a>
     </div>
-    <div class="auth-visual-copy">
-      <span class="auth-visual-kicker">GOOD FINDS START HERE</span>
-      <h1>Make room for<br><em>better finds.</em></h1>
-      <p>Discover everyday favourites, shop from stores you love and keep every order close — all in one place.</p>
-      <div class="auth-hero-actions">
-        <a class="auth-hero-primary" href="#auth-access">Continue <i data-lucide="arrow-right" aria-hidden="true"></i></a>
-        <a class="auth-hero-secondary" href="products.html">Explore first</a>
-      </div>
-      <div class="auth-visual-bottom">
-        <span class="auth-slide-mark"><i></i><i></i><i></i></span>
-        <span>YOUR SHOPPING, ON YOUR TERMS</span>
-      </div>
-    </div>
-    <div class="auth-visual-shade"></div>
-  </section>
+    <div class="auth-welcome-footer"><span class="auth-progress"><i></i><i></i><i></i></span><span>YOUR SHOPPING, ON YOUR TERMS</span></div>
+  </div>
+</section>
 
-  <section class="auth-panel" id="auth-access">
+<main class="auth-login-stage" id="auth-access" hidden>
+  <header class="auth-login-header">
+    <a class="auth-brand auth-brand-dark" href="index.html"><img src="wiepay-logo.png" alt="WiePay"></a>
+    <button type="button" class="auth-back" id="auth-back"><i data-lucide="arrow-left" aria-hidden="true"></i> Back</button>
+  </header>
+  <section class="auth-panel">
     <div class="auth-panel-heading">
       <span class="eyebrow">YOUR WIEPAY ACCOUNT</span>
-      <h2>Welcome to WiePay.</h2>
-      <p>Sign in to pick up where you left off.</p>
+      <h2>Welcome back.</h2>
+      <p>Sign in to continue your shopping journey.</p>
     </div>
     <div class="auth-tabs" role="tablist" aria-label="Account access">
       <button type="button" class="active" data-auth-view="login" role="tab" aria-selected="true">Sign in</button>
       <button type="button" data-auth-view="register" role="tab" aria-selected="false">Create account</button>
     </div>
 
-    <form id="login-form" class="auth-form">
+    <form id="login-form" class="auth-form" hidden>
       <label>Email address<input name="email" type="email" autocomplete="email" placeholder="Enter your email address" required></label>
       <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="6" required></label>
       <div class="auth-form-row">
