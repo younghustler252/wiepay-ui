@@ -90,6 +90,7 @@ A separate vendor workspace is available under `vendor/`. It reuses the approved
 - Product catalogue management and inventory/stock updates.
 - Settlement visibility for protection period, eligible, dispute hold, reconciliation hold and settled states.
 - Store profile and dispatch settings.
+- Vendor-specific Help Centre covering orders, vendor-managed delivery evidence, dispute holds and settlement eligibility.
 
 The vendor delivery preview follows the agreed pilot operating model: each store dispatches from its own location using its own rider, driver or logistics provider. The vendor submits the simple delivery evidence; evidence alone does not trigger customer delivery completion or settlement. No GPS or rider registration is included.
 
