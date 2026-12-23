@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#19263F">
+<title>Saved items — WiePay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles-option-c.css">
+<link rel="stylesheet" href="product-pages.css">
+<link rel="stylesheet" href="premium-system.css">
+<link rel="stylesheet" href="shared-shell.css">
+<link rel="stylesheet" href="saved.css">
+<link rel="stylesheet" href="colour-system.css">
+</head>
+<body class="inner-page saved-page">
+<div class="announcement">Keep the pieces you love close.</div>
+<header data-wp-header></header>
+<nav data-wp-desktop-nav></nav>
+<main class="saved-main">
+  <div class="breadcrumbs"><a href="index.html">Home</a><span>›</span><span>Saved items</span></div>
+  <section class="saved-heading">
+    <div><span class="eyebrow">YOUR PERSONAL SHORTLIST</span><h1>Saved items</h1><p>Keep the products you like together, and come back when you're ready.</p></div>
+    <span class="saved-count-pill" id="saved-count">0 saved items</span>
+  </section>
+  <section class="saved-grid" id="saved-grid" aria-live="polite"></section>
+  <section class="saved-empty" id="saved-empty" hidden>
+    <span class="saved-empty-icon"><i data-lucide="heart" aria-hidden="true"></i></span>
+    <h2>Nothing saved just yet.</h2>
+    <p>Tap the heart on a product to keep it here for later.</p>
+    <a class="commerce-primary" href="products.html">Explore products <i data-lucide="arrow-right" aria-hidden="true"></i></a>
+  </section>
+  <p class="saved-disclaimer">Saved items are stored in this browser for this prototype.</p>
+</main>
+<footer id="footer"><div class="footer-main"><div><img class="footer-logo" src="wiepay-logo.png" alt="WiePay"><p>A smarter, more flexible way to shop.</p></div><div><b>Discover</b><a href="products.html">Explore products</a><a href="index.html#categories">Categories</a></div><div><b>Your account</b><a href="account.html">My account</a><a href="orders.html">My orders</a></div><div class="footer-note">Shopping made<br><strong>simple.</strong><span>© 2026 WiePay. Prototype concept.</span></div></div></footer>
+<nav data-wp-mobile-nav></nav>
+<div class="toast" id="saved-toast" role="status" aria-live="polite"></div>
+<script src="shared-shell.js"></script>
+<script src="wishlist.js"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script>if(window.lucide){window.lucide.createIcons({attrs:{'stroke-width':1.8}})}</script>
+</body>
+</html>
