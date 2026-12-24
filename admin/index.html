@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#19263F">
+<title>WiePay — Admin workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="a-app">
+<aside class="a-sidebar">
+  <a class="a-brand" href="index.html"><img src="../wiepay-logo.png" alt="WiePay"></a>
+  <div class="a-workspace-label">Platform operations</div>
+  <nav class="a-nav" id="a-nav" aria-label="Admin navigation">
+    <button type="button" data-view="overview" class="active"><i data-lucide="layout-dashboard"></i><span>Overview</span></button>
+    <button type="button" data-view="vendors"><i data-lucide="store"></i><span>Vendors</span><span class="nav-count">3</span></button>
+    <button type="button" data-view="customers"><i data-lucide="users"></i><span>Customers</span></button>
+    <button type="button" data-view="orders"><i data-lucide="package"></i><span>Orders</span></button>
+    <button type="button" data-view="bnpl"><i data-lucide="wallet-cards"></i><span>Pay Later</span><span class="nav-count">4</span></button>
+    <button type="button" data-view="settlements"><i data-lucide="landmark"></i><span>Settlements</span></button>
+    <button type="button" data-view="disputes"><i data-lucide="shield-alert"></i><span>Disputes</span><span class="nav-count">2</span></button>
+    <button type="button" data-view="reports"><i data-lucide="chart-no-axes-combined"></i><span>Reports</span></button>
+    <button type="button" data-view="settings"><i data-lucide="settings-2"></i><span>Settings & access</span></button>
+  </nav>
+  <div class="a-side-bottom">
+    <p class="a-side-note"><b>Protected admin workspace</b>Sample records only. Financial actions and customer documents are not exposed in this prototype.</p>
+    <div class="a-workspace-label">Workspace version · Pilot preview</div>
+  </div>
+</aside>
+<div class="a-workspace">
+  <header class="a-topbar">
+    <div class="a-topbar-crumb">WiePay <span style="color:#c0c7d0">/</span> <b id="a-crumb">Platform overview</b></div>
+    <div class="a-topbar-actions"><span class="a-env">PROTOTYPE PREVIEW</span><div class="a-admin-chip"><span class="a-avatar">WA</span><span class="a-admin-meta"><b id="a-admin-name">Platform Admin</b><small>Platform operations</small></span></div><button class="a-signout" id="a-signout" type="button">Sign out</button></div>
+  </header>
+  <main class="a-main" id="a-main" tabindex="-1"></main>
+</div>
+<div id="a-modal-root"></div><div class="a-toast" id="a-toast" role="status" aria-live="polite" hidden></div>
+</div>
+<script src="admin-data.js"></script>
+<script src="admin-app.js"></script>
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script>if(window.lucide){window.lucide.createIcons({attrs:{'stroke-width':1.8}})}</script>
+</body></html>
