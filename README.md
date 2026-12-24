@@ -78,3 +78,22 @@ Open `index.html` in a modern browser. No build step or backend is required. Pro
 ## Brand asset
 
 The prototype references the existing WiePay logo from the production repository's phone-login branch.
+
+
+## Admin experience prototype
+
+A third, independent platform-operations workspace is available under `admin/`. It is built on the approved customer-prototype baseline and has its own admin entry point, navigation and local demo session. The vendor workspace remains on its own approved branch and is not merged into this admin experience.
+
+- Dedicated admin sign-in and platform overview.
+- Vendor onboarding and account-standing review.
+- Customer account oversight with masked contact details and restricted document boundaries.
+- Customer order inspection with separate vendor delivery groups under one customer order.
+- Salary-based Pay Later application review states: pending, more information, approved and not approved.
+- Settlement oversight for protection period, eligible, dispute hold, reconciliation hold and settled states. The admin prototype does not provide a manual settlement release or financial adjustment action.
+- Dispute case tracking with affected delivery-group holds.
+- Sample reporting views and platform configuration for 48-hour standard / 72-hour high-value customer confirmation windows and the default 7-day settlement protection period.
+- Access model reference for platform admin, operations reviewer, credit reviewer, finance reviewer and support roles, including tenant-level data-access requirements.
+
+The admin prototype uses illustrative records stored in this browser only. Vendor approvals, customer restrictions, Pay Later decisions, dispute updates and configuration changes do not affect production. Sensitive identity/income files are not rendered in general admin views. Production authentication remains centralised, and RBAC plus tenant isolation must be enforced by backend/data-access controls rather than the interface alone.
+
+Open `admin/login.html` to inspect the admin experience. Demo access: `admin@example.com` / `WiePayAdmin123!`. The prototype assumes email/SMS provider interfaces for the pilot but does not require a live provider connection for this UI preview.
