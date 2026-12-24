@@ -97,3 +97,15 @@ A third, independent platform-operations workspace is available under `admin/`. 
 The admin prototype uses illustrative records stored in this browser only. Vendor approvals, customer restrictions, Pay Later decisions, dispute updates and configuration changes do not affect production. Sensitive identity/income files are not rendered in general admin views. Production authentication remains centralised, and RBAC plus tenant isolation must be enforced by backend/data-access controls rather than the interface alone.
 
 Open `admin/login.html` to inspect the admin experience. The sign-in page starts with sample credentials filled in. Any non-empty username and password will open the local preview. The prototype assumes email/SMS provider interfaces for the pilot but does not require a live provider connection for this UI preview.
+
+
+### Admin operations expansion
+
+The admin prototype also includes action-oriented workflows:
+
+- **Settlement release:** eligible vendor delivery-group settlements can enter a simulated release-request state after a second confirmation. Active disputes and reconciliation holds remain blocked. A release request stays pending until a payment-provider confirmation; it is not automatically marked settled.
+- **Returns and refunds:** item-level return cases can be approved or declined, tracked through customer dispatch and vendor receipt, then moved to refund initiation. The prototype has a separate simulated provider-confirmation step before showing refunded.
+- **Product catalogue and inventory:** review vendor listings, approve or reject submissions, pause or resume visibility, and make one-unit sample stock adjustments.
+- **Admin activity log:** records actions taken in the local preview with the actor, timestamp, target record and detail.
+
+These controls are browser-local simulations. They do not move money, submit real refunds, alter production inventory or notify vendors/customers. Return policy windows, eligibility and any partial-return/partial-refund rules remain subject to separately approved product and financial policy; the prototype does not invent them. A return or refund does not silently amend a settlement. Each action is recorded in a local demo audit log; production requires server-side authorisation, immutable audit records, provider callbacks and concurrency-safe financial/inventory operations.
