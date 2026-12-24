@@ -109,3 +109,6 @@ The admin prototype also includes action-oriented workflows:
 - **Admin activity log:** records actions taken in the local preview with the actor, timestamp, target record and detail.
 
 These controls are browser-local simulations. They do not move money, submit real refunds, alter production inventory or notify vendors/customers. Return policy windows, eligibility and any partial-return/partial-refund rules remain subject to separately approved product and financial policy; the prototype does not invent them. A return or refund does not silently amend a settlement. Each action is recorded in a local demo audit log; production requires server-side authorisation, immutable audit records, provider callbacks and concurrency-safe financial/inventory operations.
+
+- Settlement requests have distinct `eligible`, `release_initiated`, `release_failed` and `settled` states. A failed request can be reviewed and retried. An exact delivery-group dispute hold can return to eligibility review only after the dispute is resolved; reconciliation holds remain separate and are not cleared by this action.
+- The activity log records vendor decisions, customer account actions, Pay Later review decisions, dispute updates, payout events, return/refund transitions and product/inventory actions.
