@@ -9,7 +9,7 @@
   const adminName=document.getElementById('a-admin-name');
   adminName.textContent=session.name||'Platform Admin';
   let view='overview',filter='all',search='',toastTimer=null;
-  const titles={overview:'Platform overview',vendors:'Vendor management',customers:'Customer accounts',orders:'Orders & delivery groups',bnpl:'Pay Later applications',settlements:'Settlements oversight',disputes:'Disputes & holds',reports:'Reports & insights',settings:'Settings & access'};
+  const titles={overview:'Platform overview',vendors:'Vendor management',customers:'Customer accounts',orders:'Orders & delivery groups',returns:'Returns & refunds',products:'Product catalogue',bnpl:'Pay Later applications',settlements:'Settlements & payouts',disputes:'Disputes & holds',audit:'Admin activity log',reports:'Reports & insights',settings:'Settings & access'};
   const esc=value=>String(value===null||value===undefined?'':value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmt=n=>D.money(n);
   const status=(kind,value)=>'<span class="a-status '+D.statusClass(value)+'">'+esc(D.maps[kind]?.[value]||value)+'</span>';
@@ -32,6 +32,10 @@
   const notify=message=>{const el=document.getElementById('a-toast');el.textContent=message;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,2600)};
   const get=()=>D.read();
   const change=(key,id,patch)=>{const data=get();const list=data[key].map(x=>x.id===id?Object.assign({},x,patch):x);D.write(key,list);return list.find(x=>x.id===id)};
+  const logAudit=(actionName,entity,id,detail)=>{const d=get();const entry={id:'AUD-'+String(Date.now()),action:actionName,entity,entityId:id,detail,actor:session.name||'Platform Admin',at:new Date().toISOString()};D.write('audit',[entry,...(d.audit||[])]);return entry};
+  const hasActiveDispute=(order,group)=>get().disputes.some(x=>x.order===order&&x.group===group&&x.status!=='resolved');
+  const canReleaseSettlement=s=>s.status==='eligible'&&!hasActiveDispute(s.order,s.group);
+  const canRefundReturn=r=>r.status==='received'&&!hasActiveDispute(r.order,r.group);
   const renderOverview=()=>{
     const d=get(),vendorQueue=d.vendors.filter(x=>['pending','more_info'].includes(x.status)).length;
     const bnplQueue=d.applications.filter(x=>x.status==='pending').length;
@@ -75,13 +79,36 @@
   };
   const renderSettlements=()=>{
     const d=get(),items=d.settlements.filter(x=>(filter==='all'||x.status===filter)&&[x.id,x.vendor,x.order,x.group].join(' ').toLowerCase().includes(search.toLowerCase()));
-    const rows=items.map(x=>tr(['<b>'+esc(x.id)+'</b><span class="a-cell-sub">'+esc(x.order)+' · '+esc(x.group)+'</span>',esc(x.vendor),fmt(x.amount),status('settlement',x.status),stamp(x.eligible),action('settlement:'+x.id,'View record')]));
+    const rows=items.map(x=>tr(['<b>'+esc(x.id)+'</b><span class="a-cell-sub">'+esc(x.order)+' · '+esc(x.group)+'</span>',esc(x.vendor),fmt(x.amount),status('settlement',x.status),stamp(x.eligible),action('settlement:'+x.id,'Review')]));
     const held=d.settlements.filter(x=>['dispute_hold','reconciliation_hold'].includes(x.status)).reduce((n,x)=>n+x.amount,0);
-    const eligible=d.settlements.filter(x=>x.status==='eligible').reduce((n,x)=>n+x.amount,0);
-    main.innerHTML=pageHead('FINANCIAL OPERATIONS','Settlements oversight','Monitor group-level settlement eligibility and holds. Admin visibility does not create a manual release path or permit silent changes to financial records.','<span class="a-status orange">No release controls</span>')
-      +'<div class="a-grid three">'+stat('clock','orange','Protection in progress',d.settlements.filter(x=>x.status==='protection_period').length,'Delivery and customer notification flow')+stat('check-circle','green','Eligible for review',fmt(eligible),'Eligibility is not the same as payment')+stat('lock','orange','Held amount',fmt(held),'Dispute and reconciliation holds')+'</div>'
-      +alert('shield-alert','Policy: hold unresolved disputes and delivery/settlement mismatches. Preserve confirmed delivery amounts. Do not pay an unreconciled amount, void confirmed goods, or silently adjust financial records. Resolve mismatches only through a separately approved reconciliation process.','red')
-      +card(sectionHead('Settlement records','Each vendor delivery group has a separately traceable record')+toolbar([['all','All records'],['protection_period','Protection period'],['eligible','Eligible'],['dispute_hold','Dispute hold'],['reconciliation_hold','Reconciliation hold'],['settled','Settled']],'Search settlement, vendor or order')+table(['Settlement / order group','Vendor','Gross amount','State','Review date',''],rows));
+    const eligible=d.settlements.filter(x=>canReleaseSettlement(x)).reduce((n,x)=>n+x.amount,0);
+    const inFlight=d.settlements.filter(x=>x.status==='release_initiated').reduce((n,x)=>n+x.amount,0);
+    main.innerHTML=pageHead('FINANCIAL OPERATIONS','Settlements & payouts','Review eligible vendor settlements and initiate a controlled payout request. A release request is not proof of payment; the payment provider must confirm the outcome.','<span class="a-status blue">Finance workflow · preview</span>')
+      +'<div class="a-grid four">'+stat('clock','orange','Protection in progress',d.settlements.filter(x=>x.status==='protection_period').length,'Delivery and notification flow')+stat('check-circle','green','Ready for release',fmt(eligible),'Only eligible, unheld delivery groups')+stat('send','blue','Release requests in progress',fmt(inFlight),'Awaiting provider confirmation')+stat('lock','orange','Held amount',fmt(held),'Disputes and mismatches')+'</div>'
+      +alert('shield-alert','Release is available only for an eligible, fully resolved delivery group. An active dispute or reconciliation mismatch blocks release. Confirmed delivery amounts remain preserved; no automatic adjustment, void or netting is performed.','red')
+      +card(sectionHead('Settlement records','Release eligible records; inspect protected and held records separately')+toolbar([['all','All records'],['protection_period','Protection period'],['eligible','Eligible'],['release_initiated','Release initiated'],['dispute_hold','Dispute hold'],['reconciliation_hold','Reconciliation hold'],['settled','Settled']],'Search settlement, vendor or order')+table(['Settlement / order group','Vendor','Gross amount','State','Review date','Action'],rows));
+  };
+  const renderReturns=()=>{
+    const d=get(),items=d.returns.filter(x=>(filter==='all'||x.status===filter)&&[x.id,x.order,x.group,x.vendor,x.customer,x.item,x.reason].join(' ').toLowerCase().includes(search.toLowerCase()));
+    const rows=items.map(x=>tr(['<b>'+esc(x.id)+'</b><span class="a-cell-sub">'+esc(x.order)+' · '+esc(x.group)+'</span>',esc(x.customer),esc(x.vendor)+'<span class="a-cell-sub">'+esc(x.item)+' × '+x.quantity+'</span>',fmt(x.amount),esc(x.reason),status('return',x.status),action('return:'+x.id,'Manage')]));
+    const open=d.returns.filter(x=>!['refunded','declined'].includes(x.status)).length;
+    const refundValue=d.returns.filter(x=>x.status==='received').reduce((n,x)=>n+x.amount,0);
+    main.innerHTML=pageHead('AFTER-SALES OPERATIONS','Returns & refunds','Manage item-level return requests within the correct vendor delivery group. Review, approve or decline requests, record the return journey and initiate a refund only when the returned item is received and checks are complete.','<span class="a-status orange">'+open+' active return cases</span>')
+      +'<div class="a-grid three">'+stat('package-x','orange','Active return cases',open,'Across separate vendor delivery groups')+stat('package-check','green','Received and awaiting review',d.returns.filter(x=>x.status==='received').length,'Returned items recorded by vendor')+stat('wallet','blue','Refund value awaiting review',fmt(refundValue),'Sample amounts only')+'</div>'
+      +alert('undo-2','Returns and refunds are tracked separately from settlement release. A return does not silently alter a vendor settlement. Active disputes keep the affected group protected until the case is resolved.','orange')
+      +card(sectionHead('Return requests','Item-level return and refund lifecycle')+toolbar([['all','All returns'],['requested','Requested'],['approved','Approved'],['in_transit','In transit'],['received','Received'],['refund_initiated','Refund initiated'],['refunded','Refunded'],['declined','Declined']],'Search return, order, customer or vendor')+table(['Return / order group','Customer','Vendor / item','Value','Reason','State',''],rows));
+  };
+  const renderProducts=()=>{
+    const d=get(),items=d.products.filter(x=>(filter==='all'||x.status===filter)&&[x.id,x.name,x.sku,x.vendor,x.category].join(' ').toLowerCase().includes(search.toLowerCase()));
+    const rows=items.map(x=>tr(['<b>'+esc(x.name)+'</b><span class="a-cell-sub">'+esc(x.id)+' · '+esc(x.sku)+'</span>',esc(x.vendor),esc(x.category),fmt(x.price),'<b>'+x.stock+'</b>',status('product',x.status),action('product:'+x.id,'Manage')]));
+    main.innerHTML=pageHead('CATALOGUE OPERATIONS','Product catalogue','Review vendor-submitted product listings, pause or resume visibility and adjust sample inventory. Changes here are local prototype actions; production catalogue and stock rules remain server-authoritative.','<span class="a-status blue">'+d.products.length+' sample listings</span>')
+      +card(sectionHead('Product moderation & inventory','Keep marketplace listings accurate and available')+toolbar([['all','All products'],['pending_review','Pending review'],['active','Active'],['paused','Paused'],['rejected','Rejected']],'Search product, SKU or vendor')+table(['Product / SKU','Vendor','Category','Price','Stock','Status',''],rows));
+  };
+  const renderAudit=()=>{
+    const d=get(),items=(d.audit||[]).filter(x=>[x.action,x.entity,x.entityId,x.detail,x.actor].join(' ').toLowerCase().includes(search.toLowerCase()));
+    const rows=items.map(x=>tr(['<b>'+esc(x.action)+'</b><span class="a-cell-sub">'+esc(x.entity)+' · '+esc(x.entityId)+'</span>',esc(x.detail),esc(x.actor),stamp(x.at)]));
+    main.innerHTML=pageHead('GOVERNANCE & TRACEABILITY','Admin activity log','Review the local record of admin actions performed in this prototype. Production must use an append-only, server-side audit log with actor, timestamp, reason and immutable references.','<span class="a-status blue">'+items.length+' logged actions</span>')
+      +card(sectionHead('Recent admin activity','Actions taken in this browser preview')+toolbar([['all','All activity']],'Search action, record or admin')+table(['Action / record','Details','Performed by','Timestamp'],rows));
   };
   const renderDisputes=()=>{
     const d=get(),items=d.disputes.filter(x=>(filter==='all'||x.status===filter)&&[x.id,x.order,x.customer,x.vendor,x.type].join(' ').toLowerCase().includes(search.toLowerCase()));
@@ -108,12 +135,12 @@
       +card(sectionHead('Notification dependencies','Email and SMS provider assumptions')+alert('mail','The pilot design assumes working email and SMS provider interfaces. The prototype does not require a live provider connection to demonstrate admin workflows; production integration must implement delivery, retry and acceptance semantics.','')+'<div class="a-kv"><span>Email / SMS assumption</span><b>'+ (s.emailSmsAssumption?'Enabled in design':'Not enabled')+'</b></div>')
       +card(sectionHead('Access model','Platform-wide and tenant-scoped permissions')+'<div class="a-kv"><span>Platform administrator</span><b>Cross-tenant policy and operational oversight</b></div><div class="a-kv"><span>Operations reviewer</span><b>Assigned vendor, order and dispute queues</b></div><div class="a-kv"><span>Credit reviewer</span><b>Restricted Pay Later application documents</b></div><div class="a-kv"><span>Finance reviewer</span><b>Settlement visibility; controlled processing role</b></div><div class="a-kv"><span>Support agent</span><b>Masked customer and order support context</b></div><div class="a-footer-note">Production RBAC must apply tenant scope at the data-access layer, not only by hiding interface elements.</div>')+'</div>';
   };
-  const updateNavCounts=()=>{const d=get();const count=(selector,value)=>{const el=document.querySelector('#a-nav [data-view="'+selector+'"] .nav-count');if(el)el.textContent=String(value)};count('vendors',d.vendors.filter(x=>['pending','more_info'].includes(x.status)).length);count('bnpl',d.applications.filter(x=>['pending','more_info'].includes(x.status)).length);count('disputes',d.disputes.filter(x=>x.status!=='resolved').length)};
+  const updateNavCounts=()=>{const d=get();const count=(selector,value)=>{const el=document.querySelector('#a-nav [data-view="'+selector+'"] .nav-count');if(el)el.textContent=String(value)};count('vendors',d.vendors.filter(x=>['pending','more_info'].includes(x.status)).length);count('bnpl',d.applications.filter(x=>['pending','more_info'].includes(x.status)).length);count('disputes',d.disputes.filter(x=>x.status!=='resolved').length);count('returns',d.returns.filter(x=>!['refunded','declined'].includes(x.status)).length);count('products',d.products.filter(x=>x.status==='pending_review').length)};
   const render=()=>{
     updateNavCounts();
     crumb.textContent=titles[view]||titles.overview;
     document.querySelectorAll('[data-view]').forEach(el=>{if(el.closest('#a-nav'))el.classList.toggle('active',el.dataset.view===view)});
-    if(view==='overview')renderOverview();else if(view==='vendors')renderVendors();else if(view==='customers')renderCustomers();else if(view==='orders')renderOrders();else if(view==='bnpl')renderBnpl();else if(view==='settlements')renderSettlements();else if(view==='disputes')renderDisputes();else if(view==='reports')renderReports();else if(view==='settings')renderSettings();
+    if(view==='overview')renderOverview();else if(view==='vendors')renderVendors();else if(view==='customers')renderCustomers();else if(view==='orders')renderOrders();else if(view==='returns')renderReturns();else if(view==='products')renderProducts();else if(view==='bnpl')renderBnpl();else if(view==='settlements')renderSettlements();else if(view==='disputes')renderDisputes();else if(view==='audit')renderAudit();else if(view==='reports')renderReports();else if(view==='settings')renderSettings();
     icons();
   };
   const setView=next=>{view=next;filter='all';search='';closeModal();render();main.focus({preventScroll:true})};
@@ -143,7 +170,42 @@
   };
   const settlementModal=id=>{
     const s=get().settlements.find(x=>x.id===id);if(!s)return;
+    const releasable=canReleaseSettlement(s);
+    const actions=releasable?'<button class="a-btn primary" data-action="settlement-confirm:'+id+'"><i data-lucide="send"></i> Initiate payout release</button>':'<button class="a-btn" data-action="close-modal">Close</button>';
+    const warning=s.status==='eligible'&&!releasable?'An active dispute is linked to this exact delivery group. Release is blocked until the issue is resolved.':s.status==='release_initiated'?'The payout request has been initiated. Wait for the payment provider to confirm success or failure.':'This record is not eligible for release.';
+    modal('Settlement record · '+s.id,'Authorised finance workflow · local preview only',alert('lock','Initiating a release creates a simulated payout request only. It does not transfer money or mark this settlement as paid.','orange')+'<div class="a-kv"><span>Vendor</span><b>'+esc(s.vendor)+'</b></div><div class="a-kv"><span>Customer order</span><b>'+esc(s.order)+'</b></div><div class="a-kv"><span>Delivery group</span><b>'+esc(s.group)+'</b></div><div class="a-kv"><span>Confirmed gross amount</span><b>'+fmt(s.amount)+'</b></div><div class="a-kv"><span>Current state</span>'+status('settlement',s.status)+'</div><div class="a-kv"><span>Eligibility review date</span><b>'+D.date(s.eligible)+'</b></div><div class="a-inline-alert '+(releasable?'green':'orange')+'" style="margin-top:12px"><i data-lucide="info"></i><div>'+esc(releasable?'Eligibility conditions passed for this sample record.':warning)+' '+esc(s.note)+'</div></div><p class="a-footer-note">An eligible payout can be initiated only for the exact vendor delivery group. An unresolved dispute or reconciliation mismatch remains held. Provider confirmation is required before the record can become settled.</p>',actions);
+  };
+  const confirmSettlementRelease=id=>{
+    const s=get().settlements.find(x=>x.id===id);if(!s||!canReleaseSettlement(s)){notify('This settlement is not eligible for release.');closeModal();return}
+    modal('Confirm payout request · '+id,'Please review the amount and vendor before continuing',alert('shield-check','You are initiating a payout request for this eligible vendor delivery group. This action is simulated and will not move real funds.','orange')+'<div class="a-kv"><span>Vendor</span><b>'+esc(s.vendor)+'</b></div><div class="a-kv"><span>Delivery group</span><b>'+esc(s.group)+'</b></div><div class="a-kv"><span>Amount</span><b>'+fmt(s.amount)+'</b></div><div class="a-kv"><span>Release reference</span><b>REL-'+esc(s.id)+'</b></div><label class="a-field" style="margin-top:14px">Release note<input id="a-release-note" value="Eligible settlement reviewed by finance" maxlength="160"></label><p class="a-footer-note">The state will become “Release initiated” while awaiting a payment-provider result. The prototype will not mark the settlement as paid.</p>','<button class="a-btn" data-action="settlement:'+id+'">Back</button><button class="a-btn primary" data-action="settlement-release:'+id+'">Confirm simulated release</button>');
+  };
+  
+    const s=get().settlements.find(x=>x.id===id);if(!s)return;
     modal('Settlement record · '+s.id,'Read-only financial oversight',alert('lock','This view cannot release, edit, net, void or adjust a settlement. Eligible means ready for the authorised settlement process, not paid.','orange')+'<div class="a-kv"><span>Vendor</span><b>'+esc(s.vendor)+'</b></div><div class="a-kv"><span>Customer order</span><b>'+esc(s.order)+'</b></div><div class="a-kv"><span>Delivery group</span><b>'+esc(s.group)+'</b></div><div class="a-kv"><span>Confirmed gross amount</span><b>'+fmt(s.amount)+'</b></div><div class="a-kv"><span>Current state</span>'+status('settlement',s.status)+'</div><div class="a-kv"><span>Eligibility review date</span><b>'+D.date(s.eligible)+'</b></div><div class="a-inline-alert '+(s.status.includes('hold')?'red':'green')+'" style="margin-top:12px"><i data-lucide="info"></i><div>'+esc(s.note)+'</div></div><p class="a-footer-note">The settlement protection default is configurable and currently set to 7 days after the valid delivery/customer-notification flow. Any mismatch remains held for separate reconciliation.</p>','<button class="a-btn" data-action="close-modal">Close</button>');
+  };
+  const returnModal=id=>{
+    const r=get().returns.find(x=>x.id===id);if(!r)return;
+    const blocked=hasActiveDispute(r.order,r.group);
+    const actions=[];
+    if(r.status==='requested'){actions.push('<button class="a-btn soft" data-action="return-approve:'+id+'">Approve return</button>');actions.push('<button class="a-btn warn" data-action="return-decline:'+id+'">Decline request</button>')}
+    if(r.status==='approved')actions.push('<button class="a-btn primary" data-action="return-dispatch:'+id+'">Record customer dispatch</button>');
+    if(r.status==='in_transit')actions.push('<button class="a-btn primary" data-action="return-received:'+id+'">Record item received</button>');
+    if(r.status==='received'&&canRefundReturn(r))actions.push('<button class="a-btn primary" data-action="return-refund:'+id+'">Initiate refund</button>');
+    if(r.status==='refund_initiated')actions.push('<button class="a-btn soft" data-action="return-provider-confirm:'+id+'">Simulate provider confirmation</button>');
+    if(r.status==='received'&&blocked)actions.push('<button class="a-btn" disabled>Refund blocked by active dispute</button>');
+    const timeline=r.timeline.map(e=>'<div class="a-timeline-row done"><span class="a-timeline-dot"></span><div><b>'+esc(e[0])+'</b><small>'+stamp(e[1])+'</small></div></div>').join('');
+    modal('Return case · '+r.id,'Item-level return and refund journey',alert('package','The return belongs to one vendor delivery group under the customer order. Other groups and their confirmed amounts remain separate.','green')+'<div class="a-kv"><span>Order / delivery group</span><b>'+esc(r.order)+' · '+esc(r.group)+'</b></div><div class="a-kv"><span>Customer</span><b>'+esc(r.customer)+'</b></div><div class="a-kv"><span>Vendor</span><b>'+esc(r.vendor)+'</b></div><div class="a-kv"><span>Returned item</span><b>'+esc(r.item)+' × '+r.quantity+'</b></div><div class="a-kv"><span>Requested value</span><b>'+fmt(r.amount)+'</b></div><div class="a-kv"><span>Reason</span><b>'+esc(r.reason)+'</b></div><div class="a-kv"><span>Status</span>'+status('return',r.status)+'</div>'+(blocked?alert('shield-alert','A dispute is still open on this exact delivery group. The return can be reviewed, but the refund action remains blocked until the dispute is resolved.','red'):'')+'<div class="a-timeline">'+timeline+'</div><p class="a-footer-note">Refund initiation is a simulated provider request. “Refunded” should only follow a confirmed payment-provider result. No real refund or financial adjustment occurs in this prototype.</p>',actions.join('')||'<button class="a-btn" data-action="close-modal">Close</button>');
+  };
+  const productModal=id=>{
+    const p=get().products.find(x=>x.id===id);if(!p)return;
+    const actions=[];
+    if(p.status==='pending_review'){actions.push('<button class="a-btn soft" data-action="product-approve:'+id+'">Approve listing</button>');actions.push('<button class="a-btn warn" data-action="product-reject:'+id+'">Reject listing</button>')}
+    if(p.status==='active')actions.push('<button class="a-btn warn" data-action="product-pause:'+id+'">Pause listing</button>');
+    if(p.status==='paused')actions.push('<button class="a-btn soft" data-action="product-resume:'+id+'">Resume listing</button>');
+    if(p.status==='rejected')actions.push('<button class="a-btn" data-action="product-re-review:'+id+'">Return to review</button>');
+    actions.push('<button class="a-btn" data-action="product-stock-add:'+id+'">+ Add stock</button>');
+    actions.push('<button class="a-btn" data-action="product-stock-remove:'+id+'">− Remove stock</button>');
+    modal('Product listing · '+p.id,'Catalogue moderation and inventory oversight',alert('package','Product approval and stock changes in this workspace are local preview actions. Production inventory must be protected against concurrent updates and overselling.','orange')+'<div class="a-kv"><span>Product</span><b>'+esc(p.name)+'</b></div><div class="a-kv"><span>Vendor / SKU</span><b>'+esc(p.vendor)+' · '+esc(p.sku)+'</b></div><div class="a-kv"><span>Category</span><b>'+esc(p.category)+'</b></div><div class="a-kv"><span>Price</span><b>'+fmt(p.price)+'</b></div><div class="a-kv"><span>Available stock</span><b>'+p.stock+'</b></div><div class="a-kv"><span>Listing status</span>'+status('product',p.status)+'</div><div class="a-kv"><span>Submitted</span><b>'+D.date(p.submitted)+'</b></div><p class="a-footer-note">'+esc(p.note)+'</p>',actions.join(''));
   };
   const disputeModal=id=>{
     const x=get().disputes.find(v=>v.id===id);if(!x)return;
@@ -160,12 +222,37 @@
     else if(p[0]==='order')orderModal(id);
     else if(p[0]==='application')applicationModal(id);
     else if(p[0]==='settlement')settlementModal(id);
+    else if(p[0]==='return')returnModal(id);
+    else if(p[0]==='product')productModal(id);
     else if(p[0]==='dispute')disputeModal(id);
   };
   const act=token=>{
     const p=token.split(':'),kind=p[0],id=p.slice(1).join(':'),d=get();
     if(kind==='close-modal'){closeModal();return}
-    if(kind==='vendor-approve'){change('vendors',id,{status:'active'});notify('Sample vendor status changed to active.');vendorModal(id)}
+    else if(kind==='settlement-confirm'){confirmSettlementRelease(id)}
+    else if(kind==='settlement-release'){
+      const s=d.settlements.find(x=>x.id===id);
+      if(!s||!canReleaseSettlement(s)){notify('Release blocked: the record is no longer eligible.');closeModal()}
+      else{const note=document.getElementById('a-release-note')?.value||'Reviewed by finance';change('settlements',id,{status:'release_initiated',releaseReference:'REL-'+id,releaseInitiatedAt:new Date().toISOString(),releaseNote:note,note:'Payout request initiated in preview. Awaiting payment-provider confirmation.'});logAudit('Settlement release initiated','Settlement',id,fmt(s.amount)+' · '+s.vendor+' · '+note);notify('Simulated payout request initiated.');settlementModal(id)}
+    }
+    else if(kind==='return-approve'){const r=d.returns.find(x=>x.id===id);change('returns',id,{status:'approved',timeline:[...r.timeline,['Return approved',new Date().toISOString()]]});logAudit('Return approved','Return',id,r.order+' · '+r.group);notify('Return approved in preview.');returnModal(id)}
+    else if(kind==='return-decline'){const r=d.returns.find(x=>x.id===id);change('returns',id,{status:'declined',timeline:[...r.timeline,['Return declined',new Date().toISOString()]]});logAudit('Return declined','Return',id,r.order+' · '+r.group);notify('Return declined in preview.');returnModal(id)}
+    else if(kind==='return-dispatch'){const r=d.returns.find(x=>x.id===id);change('returns',id,{status:'in_transit',timeline:[...r.timeline,['Customer dispatch recorded',new Date().toISOString()]]});logAudit('Return dispatch recorded','Return',id,r.group);notify('Return dispatch recorded.');returnModal(id)}
+    else if(kind==='return-received'){const r=d.returns.find(x=>x.id===id);change('returns',id,{status:'received',timeline:[...r.timeline,['Return received by vendor',new Date().toISOString()]]});logAudit('Return received','Return',id,r.group);notify('Return receipt recorded.');returnModal(id)}
+    else if(kind==='return-refund'){const r=d.returns.find(x=>x.id===id);if(!r||!canRefundReturn(r)){notify('Refund blocked until the item is received and any linked dispute is resolved.');returnModal(id)}else{change('returns',id,{status:'refund_initiated',refundReference:'RF-'+id,timeline:[...r.timeline,['Refund request initiated with provider (simulated)',new Date().toISOString()]]});logAudit('Refund request initiated','Return',id,fmt(r.amount)+' · '+r.order);notify('Simulated refund request sent.');returnModal(id)}}
+    else if(kind==='return-provider-confirm'){const r=d.returns.find(x=>x.id===id);change('returns',id,{status:'refunded',timeline:[...r.timeline,['Payment provider confirmation simulated',new Date().toISOString()]]});logAudit('Refund provider confirmation simulated','Return',id,fmt(r.amount));notify('Return marked refunded in the local preview.');returnModal(id)}
+    else if(kind==='product-approve'){change('products',id,{status:'active',note:'Listing approved in local prototype.'});logAudit('Product listing approved','Product',id,'Vendor listing made active in preview.');notify('Product listing approved in preview.');productModal(id)}
+    else if(kind==='product-reject'){change('products',id,{status:'rejected',note:'Listing rejected in local prototype.'});logAudit('Product listing rejected','Product',id,'Listing rejected in preview.');notify('Product listing rejected in preview.');productModal(id)}
+    else if(kind==='product-pause'){change('products',id,{status:'paused',note:'Listing paused in local prototype.'});logAudit('Product listing paused','Product',id,'Listing visibility paused in preview.');notify('Listing paused in preview.');productModal(id)}
+    else if(kind==='product-resume'){change('products',id,{status:'active',note:'Listing resumed in local prototype.'});logAudit('Product listing resumed','Product',id,'Listing visibility resumed in preview.');notify('Listing resumed in preview.');productModal(id)}
+    else if(kind==='product-re-review'){change('products',id,{status:'pending_review',note:'Returned to review in local prototype.'});logAudit('Product sent for re-review','Product',id,'Resubmitted to catalogue review in preview.');notify('Product returned to review.');productModal(id)}
+    else if(kind==='product-stock-add'||kind==='product-stock-remove'){
+      const p=d.products.find(x=>x.id===id);if(!p)return;
+      const delta=kind==='product-stock-add'?1:-1;
+      if(delta<0&&p.stock===0){notify('Stock cannot go below zero.');productModal(id)}
+      else{change('products',id,{stock:p.stock+delta});logAudit(delta>0?'Stock increased':'Stock decreased','Product',id,p.name+' · '+(delta>0?'+1':'-1')+' unit');notify('Sample stock updated.');productModal(id)}
+    }
+    else if(kind==='vendor-approve'){change('vendors',id,{status:'active'});notify('Sample vendor status changed to active.');vendorModal(id)}
     else if(kind==='vendor-request'){change('vendors',id,{status:'more_info'});notify('Sample vendor marked for more information.');vendorModal(id)}
     else if(kind==='vendor-suspend'){change('vendors',id,{status:'suspended'});notify('Sample vendor account suspended.');vendorModal(id)}
     else if(kind==='vendor-reactivate'){change('vendors',id,{status:'active'});notify('Sample vendor account reactivated.');vendorModal(id)}
