@@ -65,14 +65,49 @@
       {id:'PRD-9004',name:'Wireless headphones',sku:'ET-040',vendor:'Everyday Tech',category:'Electronics',price:72500,stock:3,status:'active',submitted:ago(22),note:'Low stock sample listing.'},
       {id:'PRD-9005',name:'Home essentials bundle',sku:'OM-102',vendor:'Olive Market',category:'Home & living',price:36000,stock:0,status:'pending_review',submitted:ago(1),note:'Listing submitted with zero sample stock.'}
     ],
+    tickets:[
+      {id:'TKT-5108',customer:'Adaeze Okafor',customerId:'CUS-20841',subject:'Two vendors, one order — delivery update',category:'Order tracking',priority:'normal',status:'open',assigned:'Unassigned',order:'WP-ORD-7811',group:'DG-7811-A',created:ago(0,3),lastReply:ago(0,2),messages:[{by:'Customer',at:ago(0,3),body:'I received an update for one store but not the second. Can you confirm both deliveries?'},{by:'System',at:ago(0,3),body:'Ticket created from customer support.'}]},
+      {id:'TKT-5102',customer:'Chika Okoro',customerId:'CUS-20580',subject:'I reported an issue with my order',category:'Returns & disputes',priority:'high',status:'escalated',assigned:'Support Lead',order:'WP-ORD-7799',group:'DG-7799-A',created:ago(1),lastReply:ago(0,6),messages:[{by:'Customer',at:ago(1),body:'The item I received does not match the product description.'},{by:'Support Agent',at:ago(0,6),body:'Your issue is linked to the open dispute case and has been escalated for review.'}]},
+      {id:'TKT-5097',customer:'Tunde Adebayo',customerId:'CUS-20713',subject:'How do I update my delivery address?',category:'Account & profile',priority:'normal',status:'waiting_customer',assigned:'Support Agent 02',order:'WP-ORD-7808',group:'DG-7808-A',created:ago(2),lastReply:ago(1),messages:[{by:'Customer',at:ago(2),body:'I need to update my delivery address.'},{by:'Support Agent',at:ago(1),body:'Please confirm whether the new address should apply to future orders only.'}]},
+      {id:'TKT-5088',customer:'Ifeoma Eze',customerId:'CUS-20496',subject:'Question about Pay Later application',category:'Pay Later',priority:'normal',status:'waiting_internal',assigned:'Credit Support',order:'',group:'',created:ago(3),lastReply:ago(1),messages:[{by:'Customer',at:ago(3),body:'My application still says pending. Is anything else required?'},{by:'Support Agent',at:ago(1),body:'The application is with the authorised review queue. We will update you when the review is complete.'}]},
+      {id:'TKT-5071',customer:'Musa Ibrahim',customerId:'CUS-20317',subject:'I cannot see my repayment receipt',category:'Repayments',priority:'high',status:'resolved',assigned:'Support Agent 01',order:'',group:'',created:ago(7),lastReply:ago(4),messages:[{by:'Customer',at:ago(7),body:'I made a repayment and need a receipt.'},{by:'Support Agent',at:ago(4),body:'The sample receipt is available in the payment history.'}]}
+    ],
+    repayments:[
+      {id:'RPL-8101',customer:'Adaeze Okafor',customerId:'CUS-20841',purchase:'BNPL-PUR-7008',order:'WP-ORD-7811',amountDue:45000,amountPaid:0,outstanding:45000,due:ago(-4),status:'upcoming',attempts:0,method:'Salary-based Pay Later'},
+      {id:'RPL-8097',customer:'Tunde Adebayo',customerId:'CUS-20713',purchase:'BNPL-PUR-6992',order:'WP-ORD-7769',amountDue:32000,amountPaid:0,outstanding:32000,due:ago(0),status:'due',attempts:0,method:'Salary-based Pay Later'},
+      {id:'RPL-8088',customer:'Musa Ibrahim',customerId:'CUS-20317',purchase:'BNPL-PUR-6901',order:'WP-ORD-7750',amountDue:52000,amountPaid:52000,outstanding:0,due:ago(1),status:'paid',attempts:1,method:'Salary-based Pay Later'},
+      {id:'RPL-8079',customer:'Ifeoma Eze',customerId:'CUS-20496',purchase:'BNPL-PUR-6860',order:'WP-ORD-7738',amountDue:40000,amountPaid:15000,outstanding:25000,due:ago(2),status:'partial',attempts:1,method:'Salary-based Pay Later'},
+      {id:'RPL-8064',customer:'Chika Okoro',customerId:'CUS-20580',purchase:'BNPL-PUR-6802',order:'WP-ORD-7721',amountDue:28000,amountPaid:0,outstanding:28000,due:ago(1),status:'failed',attempts:2,method:'Salary-based Pay Later'},
+      {id:'RPL-8049',customer:'Tunde Adebayo',customerId:'CUS-20713',purchase:'BNPL-PUR-6744',order:'WP-ORD-7695',amountDue:36000,amountPaid:0,outstanding:36000,due:ago(12),status:'overdue',attempts:2,method:'Salary-based Pay Later'},
+      {id:'RPL-8011',customer:'Adaeze Okafor',customerId:'CUS-20841',purchase:'BNPL-PUR-6601',order:'WP-ORD-7601',amountDue:22000,amountPaid:22000,outstanding:0,due:ago(-2),status:'early',attempts:1,method:'Salary-based Pay Later'},
+      {id:'RPL-7998',customer:'Chika Okoro',customerId:'CUS-20580',purchase:'BNPL-PUR-6520',order:'WP-ORD-7550',amountDue:18000,amountPaid:0,outstanding:0,due:ago(15),status:'restricted',attempts:0,method:'Salary-based Pay Later'}
+    ],
+    transactions:[
+      {id:'TXN-99101',type:'checkout_payment',customer:'Adaeze Okafor',customerId:'CUS-20841',order:'WP-ORD-7811',amount:133500,currency:'NGN',provider:'Sample gateway',providerRef:'gw_demo_7811',status:'successful',created:ago(0,5),attempts:1,related:'Customer checkout'},
+      {id:'TXN-99094',type:'checkout_payment',customer:'Tunde Adebayo',customerId:'CUS-20713',order:'WP-ORD-7808',amount:48500,currency:'NGN',provider:'Sample gateway',providerRef:'gw_demo_7808',status:'successful',created:ago(1),attempts:1,related:'Card checkout'},
+      {id:'TXN-99082',type:'checkout_payment',customer:'Chika Okoro',customerId:'CUS-20580',order:'WP-ORD-7799',amount:109000,currency:'NGN',provider:'Sample gateway',providerRef:'gw_demo_7799',status:'failed',created:ago(3),attempts:1,related:'Customer checkout'},
+      {id:'TXN-99060',type:'repayment_collection',customer:'Musa Ibrahim',customerId:'CUS-20317',order:'WP-ORD-7750',amount:52000,currency:'NGN',provider:'Sample gateway',providerRef:'gw_demo_rpl_8088',status:'successful',created:ago(1),attempts:1,related:'RPL-8088'},
+      {id:'TXN-99042',type:'repayment_collection',customer:'Chika Okoro',customerId:'CUS-20580',order:'WP-ORD-7721',amount:28000,currency:'NGN',provider:'Sample gateway',providerRef:'gw_demo_rpl_8064',status:'failed',created:ago(1),attempts:2,related:'RPL-8064'},
+      {id:'TXN-99031',type:'refund',customer:'Musa Ibrahim',customerId:'CUS-20317',order:'WP-ORD-7759',amount:36000,currency:'NGN',provider:'Sample gateway',providerRef:'gw_demo_refund_9004',status:'refunded',created:ago(5),attempts:1,related:'RTN-8972'},
+      {id:'TXN-99018',type:'checkout_payment',customer:'Ifeoma Eze',customerId:'CUS-20496',order:'WP-ORD-7782',amount:36500,currency:'NGN',provider:'Sample gateway',providerRef:'gw_demo_7782',status:'pending',created:ago(6),attempts:1,related:'Customer checkout'}
+    ],
+    notifications:[
+      {id:'NTF-7001',channel:'SMS',recipient:'+234 80• ••• 2148',event:'Order dispatched',reference:'WP-ORD-7811',status:'delivered',provider:'Sample SMS provider',providerRef:'sms_demo_7001',attempts:1,created:ago(0,4),lastAttempt:ago(0,4),message:'Your Everyday Tech delivery has been dispatched.'},
+      {id:'NTF-7002',channel:'Email',recipient:'tunde.a•••@mail.example',event:'Return update',reference:'RTN-9031',status:'failed',provider:'Sample email provider',providerRef:'mail_demo_7002',attempts:2,created:ago(0,3),lastAttempt:ago(0,2),message:'We have received your return request and will update you on the next step.'},
+      {id:'NTF-7003',channel:'SMS',recipient:'+234 90• ••• 6320',event:'Pay Later application update',reference:'BNPL-4108',status:'queued',provider:'Sample SMS provider',providerRef:'sms_demo_7003',attempts:0,created:ago(0,2),lastAttempt:null,message:'Your Pay Later application has been received.'},
+      {id:'NTF-7004',channel:'Email',recipient:'chika.o•••@mail.example',event:'Dispute acknowledgement',reference:'DSP-3107',status:'sent',provider:'Sample email provider',providerRef:'mail_demo_7004',attempts:1,created:ago(1),lastAttempt:ago(1),message:'We have received your reported issue and started a review.'},
+      {id:'NTF-7005',channel:'SMS',recipient:'+234 81• ••• 9031',event:'Repayment reminder',reference:'RPL-8097',status:'failed',provider:'Sample SMS provider',providerRef:'sms_demo_7005',attempts:3,created:ago(1),lastAttempt:ago(0,7),message:'A Pay Later repayment is due. Sign in to view your account.'},
+      {id:'NTF-7006',channel:'Email',recipient:'adaeze.o•••@mail.example',event:'Order confirmation',reference:'WP-ORD-7811',status:'delivered',provider:'Sample email provider',providerRef:'mail_demo_7006',attempts:1,created:ago(2),lastAttempt:ago(2),message:'Your WiePay order confirmation is ready.'}
+    ],
     audit:[],
   };
+    };
   const safeRead=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return v===null?fallback:v}catch{return fallback}};
   const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
   if(!localStorage.getItem(KEY))save(KEY,seed);
   else {
     const existing=safeRead(KEY,{});
-    ['returns','products','audit'].forEach(key=>{if(!Array.isArray(existing[key]))existing[key]=seed[key]});
+    ['returns','products','audit','tickets','repayments','transactions','notifications'].forEach(key=>{if(!Array.isArray(existing[key]))existing[key]=seed[key]});
     save(KEY,existing);
   }
   const settingsDefault={standardConfirmationHours:48,highValueConfirmationHours:72,settlementProtectionDays:7,highValueThreshold:'',evidenceRetention:'dispute_period_plus_active_case',emailSmsAssumption:true,scope:'platform'};
@@ -91,8 +126,12 @@
     settlement:{protection_period:'Protection period',eligible:'Eligible for review',release_initiated:'Release initiated',release_failed:'Release failed',dispute_hold:'Dispute hold',reconciliation_hold:'Reconciliation hold',settled:'Settled'},
     return:{requested:'Requested',approved:'Approved',in_transit:'In transit',received:'Received by vendor',refund_initiated:'Refund initiated',refunded:'Refunded',declined:'Declined'},
     product:{active:'Active',pending_review:'Pending review',paused:'Paused',rejected:'Rejected'},
-    dispute:{open:'Open',reviewing:'Under review',resolved:'Resolved'}
+    dispute:{open:'Open',reviewing:'Under review',resolved:'Resolved'},
+    ticket:{open:'Open',in_progress:'In progress',waiting_customer:'Waiting for customer',waiting_vendor:'Waiting for vendor',waiting_internal:'Waiting internally',escalated:'Escalated',resolved:'Resolved',closed:'Closed'},
+    repayment:{upcoming:'Upcoming',due:'Due',paid:'Paid',partial:'Partially paid',failed:'Failed',overdue:'Overdue',early:'Paid early',refunded:'Refunded',restricted:'Restricted',collection_initiated:'Collection initiated'},
+    transaction:{pending:'Pending',successful:'Successful',failed:'Failed',reversed:'Reversed',refunded:'Refunded',partially_refunded:'Partially refunded',retrying:'Retrying'},
+    notification:{queued:'Queued',sent:'Sent',delivered:'Delivered',failed:'Failed',retrying:'Retrying'}
   };
-  const statusClass=value=>({active:'green',approved:'green',delivered:'green',settled:'green',eligible:'green',refunded:'green',received:'green',active:'green',release_initiated:'blue',release_failed:'red',approved:'green',pending:'orange',more_info:'orange',protection_period:'orange',in_fulfilment:'blue',preparing:'blue',dispatched:'blue',reviewing:'blue',issue_reported:'red',restricted:'red',suspended:'red',rejected:'red',dispute_hold:'red',reconciliation_hold:'red',open:'orange',requested:'orange',in_transit:'blue',refund_initiated:'blue',pending_review:'orange',paused:'gray',declined:'gray',rejected:'red',cancelled:'gray',resolved:'green'}[value]||'gray');
+  const statusClass=value=>({active:'green',approved:'green',delivered:'green',settled:'green',eligible:'green',refunded:'green',received:'green',active:'green',release_initiated:'blue',release_failed:'red',approved:'green',pending:'orange',more_info:'orange',protection_period:'orange',in_fulfilment:'blue',preparing:'blue',dispatched:'blue',reviewing:'blue',issue_reported:'red',restricted:'red',suspended:'red',rejected:'red',dispute_hold:'red',reconciliation_hold:'red',open:'orange',requested:'orange',in_transit:'blue',refund_initiated:'blue',pending_review:'orange',paused:'gray',declined:'gray',rejected:'red',cancelled:'gray',resolved:'green',in_progress:'blue',waiting_customer:'orange',waiting_vendor:'orange',waiting_internal:'blue',escalated:'red',upcoming:'blue',due:'orange',paid:'green',partial:'orange',failed:'red',overdue:'red',early:'green',restricted:'gray',collection_initiated:'blue',successful:'green',reversed:'gray',partially_refunded:'orange',retrying:'blue',queued:'blue',sent:'blue'}[value]||'gray');
   window.WPAdminData={KEY,SETTINGS,read,write,money,date,agoLabel,maps,statusClass,settings:()=>safeRead(SETTINGS,settingsDefault),saveSettings:value=>save(SETTINGS,value)};
 })();
