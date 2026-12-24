@@ -97,3 +97,8 @@ The vendor delivery preview follows the agreed pilot operating model: each store
 Settlement views show order values and statuses only. The prototype does not calculate platform fees or net payouts. It reflects the approved default 7-day dispute-protection period after the valid delivery/customer-notification flow, subject to authorised admin configuration. Disputed or mismatched records remain on hold; no automatic financial adjustment or vendor-triggered settlement release is offered.
 
 Open `vendor/login.html` to inspect the vendor experience. Demo access: `vendor@example.com` / `WiePayVendor123!`. All states and records are local browser samples, not live vendor accounts, orders, payments or evidence submissions.
+
+
+### Quick demo access
+
+The vendor sign-in fields start prefilled with sample values. Any non-empty username and password open the local vendor preview; the onboarding form also starts with illustrative business details selected and filled in. This convenience applies only to the prototype and does not change production authentication or vendor verification.
