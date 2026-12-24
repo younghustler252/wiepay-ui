@@ -20,3 +20,92 @@
 @media(max-width:1100px){.a-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}.a-main{padding-inline:24px}.a-topbar{padding-inline:24px}}
 @media(max-width:760px){.a-sidebar{position:sticky;top:0;width:100%;height:auto;padding:8px 10px;border-right:0;border-bottom:1px solid var(--a-line)}.a-brand,.a-workspace-label,.a-side-bottom{display:none}.a-nav{display:flex;gap:4px;overflow:auto}.a-nav button{width:auto;min-width:max-content;min-height:38px;padding:8px 11px;font-size:9px}.a-nav button svg{width:14px;height:14px}.a-nav .nav-count{margin-left:0}.a-workspace{margin-left:0}.a-topbar{height:60px;padding:0 15px}.a-topbar-crumb{font-size:9px}.a-topbar-actions{gap:8px}.a-admin-chip{padding-left:8px;gap:6px}.a-admin-meta{display:none}.a-avatar{width:30px;height:30px}.a-signout{font-size:9px}.a-main{padding:21px 14px 50px}.a-page-head{align-items:flex-start;flex-direction:column;margin-bottom:17px}.a-page-head h1{font-size:30px}.a-grid.four,.a-grid.three,.a-grid.two,.a-two-col{grid-template-columns:1fr}.a-card{padding:15px;border-radius:15px}.a-toolbar{align-items:stretch}.a-search{max-width:none;width:100%}.a-filters{overflow:auto;flex-wrap:nowrap}.a-filter{white-space:nowrap}.a-form-grid{grid-template-columns:1fr}.a-field.full{grid-column:auto}.a-table{min-width:650px}.a-modal{padding:18px;border-radius:18px}.a-stat-value{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Readability pass — keep the admin workspace confident, clear and comfortable to scan. */
+body{font-size:16px;line-height:1.6}
+.a-workspace-label{font-size:10px}
+.a-side-note{font-size:11px;line-height:1.65}
+.a-side-note b{font-size:12px}
+.a-nav button{font-size:13px;min-height:46px}
+.a-nav .nav-count{font-size:10px}
+.a-topbar-crumb{font-size:12px}
+.a-env{font-size:10px}
+.a-admin-meta b{font-size:12px}
+.a-admin-meta small{font-size:11px}
+.a-signout{font-size:12px}
+.a-eyebrow{font-size:10px;letter-spacing:.12em}
+.a-page-head p{font-size:14px;line-height:1.7}
+.a-btn{font-size:12px;min-height:43px;padding:11px 17px}
+.a-btn svg{width:16px;height:16px}
+.a-stat-label{font-size:12px}
+.a-stat-value{font-size:29px}
+.a-stat-foot{font-size:11px;line-height:1.55}
+.a-section-head h2{font-size:18px}
+.a-section-head p{font-size:12px}
+.a-section-head button{font-size:12px}
+.a-search{font-size:13px;height:43px}
+.a-filter{font-size:11px;padding:9px 13px}
+.a-table th{font-size:10px;padding:14px 15px}
+.a-table td{font-size:12px;padding:15px}
+.a-table td b{font-size:12px}
+.a-cell-sub{font-size:11px;line-height:1.5}
+.a-table-action{font-size:11px}
+.a-status{font-size:10px;padding:7px 10px}
+.a-inline-alert{font-size:12px;line-height:1.7}
+.a-list-row{padding:14px 0}
+.a-list-copy b{font-size:12px}
+.a-list-copy small{font-size:11px;line-height:1.55}
+.a-mini-icon{width:35px;height:35px;flex-basis:35px}
+.a-mini-icon svg{width:17px;height:17px}
+.a-kv{font-size:12px;padding:12px 0;line-height:1.55}
+.a-form-grid{gap:16px}
+.a-field{font-size:12px;gap:8px}
+.a-field input,.a-field select,.a-field textarea{font-size:13px;padding:13px 14px;min-height:45px}
+.a-field textarea{min-height:110px}
+.a-field small{font-size:11px;line-height:1.6}
+.a-detail-head h2{font-size:18px}
+.a-detail-head p{font-size:12px;line-height:1.55}
+.a-timeline-row b{font-size:12px}
+.a-timeline-row small{font-size:11px;line-height:1.6}
+.a-empty{font-size:12px}
+.a-empty b{font-size:15px}
+.a-modal-head h2{font-size:21px}
+.a-modal-head p{font-size:12px;line-height:1.65}
+.a-close{width:36px;height:36px;flex-basis:36px}
+.a-close svg{width:17px;height:17px}
+.a-toast{font-size:12px;padding:14px 18px}
+.a-confidential{font-size:10px}
+.a-confidential svg{width:14px;height:14px}
+.a-chart-col small{font-size:10px}
+.a-legend{font-size:11px}
+.a-footer-note{font-size:11px;line-height:1.7}
+
+/* On smaller screens, preserve readable type instead of shrinking controls. */
+@media(max-width:760px){
+  .a-nav button{font-size:11px;min-height:42px;padding:9px 12px}
+  .a-topbar-crumb{font-size:10px}
+  .a-signout{font-size:11px}
+  .a-page-head p{font-size:13px}
+  .a-btn{font-size:12px}
+  .a-stat-label{font-size:12px}
+  .a-stat-value{font-size:27px}
+  .a-stat-foot{font-size:11px}
+  .a-section-head h2{font-size:17px}
+  .a-section-head p{font-size:11px}
+  .a-search{font-size:13px}
+  .a-filter{font-size:11px}
+  .a-table th{font-size:10px}
+  .a-table td,.a-table td b{font-size:12px}
+  .a-cell-sub{font-size:11px}
+  .a-table-action{font-size:11px}
+  .a-status{font-size:10px}
+  .a-inline-alert{font-size:12px}
+  .a-list-copy b{font-size:12px}
+  .a-list-copy small{font-size:11px}
+  .a-kv{font-size:12px}
+  .a-field{font-size:12px}
+  .a-field input,.a-field select,.a-field textarea{font-size:13px}
+  .a-field small{font-size:11px}
+  .a-footer-note{font-size:11px}
+}
