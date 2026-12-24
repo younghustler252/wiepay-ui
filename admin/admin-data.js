@@ -49,11 +49,32 @@
       {label:'Customer issue placed on hold',detail:'DSP-3107 · Urban Threads delivery group',when:ago(2),icon:'shield-alert',tone:'orange',view:'disputes'},
       {label:'Vendor requested to update application',detail:'VEN-1038 · Luma Home Studio',when:ago(1),icon:'store',tone:'blue',view:'vendors'},
       {label:'Settlement became eligible for review',detail:'SET-6594 · Northside Footwear',when:ago(0,8),icon:'landmark',tone:'green',view:'settlements'}
-    ]
+    ],
+    returns:[
+      {id:'RTN-9031',order:'WP-ORD-7808',group:'DG-7808-A',vendor:'Northside Footwear',customer:'Tunde Adebayo',item:'Everyday runner sneakers',quantity:1,amount:48500,reason:'Size does not fit',status:'requested',requested:ago(0,3),timeline:[['Return requested',ago(0,3)]]},
+      {id:'RTN-9028',order:'WP-ORD-7799',group:'DG-7799-A',vendor:'Urban Threads',customer:'Chika Okoro',item:'Everyday denim',quantity:2,amount:73000,reason:'Item not as described',status:'requested',requested:ago(1),timeline:[['Return requested',ago(1)]]},
+      {id:'RTN-9017',order:'WP-ORD-7782',group:'DG-7782-A',vendor:'Luma Home Studio',customer:'Ifeoma Eze',item:'Ceramic table lamp',quantity:1,amount:36500,reason:'Arrived damaged',status:'approved',requested:ago(2),timeline:[['Return requested',ago(2)],['Return approved',ago(1)]]},
+      {id:'RTN-9004',order:'WP-ORD-7774',group:'DG-7774-A',vendor:'Mellow Beauty',customer:'Adaeze Okafor',item:'Daily glow skincare set',quantity:1,amount:28900,reason:'Wrong item received',status:'in_transit',requested:ago(4),timeline:[['Return requested',ago(4)],['Return approved',ago(3)],['Customer dispatched return',ago(1)]]},
+      {id:'RTN-8972',order:'WP-ORD-7759',group:'DG-7759-A',vendor:'Olive Market',customer:'Musa Ibrahim',item:'Home essentials bundle',quantity:1,amount:36000,reason:'Item damaged',status:'received',requested:ago(9),timeline:[['Return requested',ago(9)],['Return approved',ago(8)],['Return received by vendor',ago(5)]]},
+      {id:'RTN-8802',order:'WP-ORD-7610',group:'DG-7610-A',vendor:'Everyday Tech',customer:'Tunde Adebayo',item:'Wireless headphones',quantity:1,amount:72500,reason:'Faulty on arrival',status:'refunded',requested:ago(30),timeline:[['Return requested',ago(30)],['Return received',ago(25)],['Refund initiated',ago(24)],['Provider confirmed refund',ago(24)]]}
+    ],
+    products:[
+      {id:'PRD-9001',name:'Everyday runner sneakers',sku:'NSF-001',vendor:'Northside Footwear',category:'Fashion & footwear',price:48500,stock:24,status:'active',submitted:ago(30),note:'Live sample catalogue listing.'},
+      {id:'PRD-9002',name:'Ceramic table lamp',sku:'LHS-014',vendor:'Luma Home Studio',category:'Home & living',price:36500,stock:13,status:'pending_review',submitted:ago(0,6),note:'New product listing awaiting catalogue review.'},
+      {id:'PRD-9003',name:'Everyday denim',sku:'UT-208',vendor:'Urban Threads',category:'Fashion',price:36500,stock:8,status:'paused',submitted:ago(12),note:'Paused listing. No stock is sold while paused.'},
+      {id:'PRD-9004',name:'Wireless headphones',sku:'ET-040',vendor:'Everyday Tech',category:'Electronics',price:72500,stock:3,status:'active',submitted:ago(22),note:'Low stock sample listing.'},
+      {id:'PRD-9005',name:'Home essentials bundle',sku:'OM-102',vendor:'Olive Market',category:'Home & living',price:36000,stock:0,status:'pending_review',submitted:ago(1),note:'Listing submitted with zero sample stock.'}
+    ],
+    audit:[],
   };
   const safeRead=(key,fallback)=>{try{const v=JSON.parse(localStorage.getItem(key));return v===null?fallback:v}catch{return fallback}};
   const save=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
   if(!localStorage.getItem(KEY))save(KEY,seed);
+  else {
+    const existing=safeRead(KEY,{});
+    ['returns','products','audit'].forEach(key=>{if(!Array.isArray(existing[key]))existing[key]=seed[key]});
+    save(KEY,existing);
+  }
   const settingsDefault={standardConfirmationHours:48,highValueConfirmationHours:72,settlementProtectionDays:7,highValueThreshold:'',evidenceRetention:'dispute_period_plus_active_case',emailSmsAssumption:true,scope:'platform'};
   if(!localStorage.getItem(SETTINGS))save(SETTINGS,settingsDefault);
   const read=()=>safeRead(KEY,seed);
@@ -67,9 +88,11 @@
     order:{in_fulfilment:'In fulfilment',delivered:'Delivered',issue_reported:'Issue reported',cancelled:'Cancelled'},
     group:{preparing:'Preparing',dispatched:'Dispatched',delivered:'Delivered',issue_reported:'Issue reported'},
     application:{pending:'Pending review',more_info:'More info requested',approved:'Approved',rejected:'Not approved'},
-    settlement:{protection_period:'Protection period',eligible:'Eligible for review',dispute_hold:'Dispute hold',reconciliation_hold:'Reconciliation hold',settled:'Settled'},
+    settlement:{protection_period:'Protection period',eligible:'Eligible for review',release_initiated:'Release initiated',dispute_hold:'Dispute hold',reconciliation_hold:'Reconciliation hold',settled:'Settled'},
+    return:{requested:'Requested',approved:'Approved',in_transit:'In transit',received:'Received by vendor',refund_initiated:'Refund initiated',refunded:'Refunded',declined:'Declined'},
+    product:{active:'Active',pending_review:'Pending review',paused:'Paused',rejected:'Rejected'},
     dispute:{open:'Open',reviewing:'Under review',resolved:'Resolved'}
   };
-  const statusClass=value=>({active:'green',approved:'green',delivered:'green',settled:'green',eligible:'green',pending:'orange',more_info:'orange',protection_period:'orange',in_fulfilment:'blue',preparing:'blue',dispatched:'blue',reviewing:'blue',issue_reported:'red',restricted:'red',suspended:'red',rejected:'red',dispute_hold:'red',reconciliation_hold:'red',open:'orange',cancelled:'gray',resolved:'green'}[value]||'gray');
+  const statusClass=value=>({active:'green',approved:'green',delivered:'green',settled:'green',eligible:'green',refunded:'green',received:'green',active:'green',release_initiated:'blue',approved:'green',pending:'orange',more_info:'orange',protection_period:'orange',in_fulfilment:'blue',preparing:'blue',dispatched:'blue',reviewing:'blue',issue_reported:'red',restricted:'red',suspended:'red',rejected:'red',dispute_hold:'red',reconciliation_hold:'red',open:'orange',requested:'orange',in_transit:'blue',refund_initiated:'blue',pending_review:'orange',paused:'gray',declined:'gray',rejected:'red',cancelled:'gray',resolved:'green'}[value]||'gray');
   window.WPAdminData={KEY,SETTINGS,read,write,money,date,agoLabel,maps,statusClass,settings:()=>safeRead(SETTINGS,settingsDefault),saveSettings:value=>save(SETTINGS,value)};
 })();
