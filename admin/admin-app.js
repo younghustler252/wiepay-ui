@@ -271,7 +271,7 @@
       actions.push('<button class="a-btn soft" data-action="repayment-provider-success:'+id+'">Simulate provider success</button>');
       actions.push('<button class="a-btn warn" data-action="repayment-provider-failure:'+id+'">Simulate provider failure</button>');
     }
-    modal('Repayment · '+p.id,'Purchase-level Pay Later ledger entry',alert('wallet-cards','This is a repayment entry for one purchase. Collection attempts and their provider results are simulated; no real salary deduction, debit or credit action occurs.','green')+'<div class="a-kv"><span>Customer</span><b>'+esc(p.customer)+' · '+esc(p.customerId)+'</b></div><div class="a-kv"><span>Purchase reference</span><b>'+esc(p.purchase)+'</b></div><div class="a-kv"><span>Order reference</span><b>'+esc(p.order)+'</b></div><div class="a-kv"><span>Amount due</span><b>'+fmt(p.amountDue)+'</b></div><div class="a-kv"><span>Amount paid</span><b>'+fmt(p.amountPaid)+'</b></div><div class="a-kv"><span>Outstanding</span><b>'+fmt(p.outstanding)+'</b></div><div class="a-kv"><span>Due date</span><b>'+D.date(p.due)+'</b></div><div class="a-kv"><span>Repayment state</span>'+status('repayment',p.status)+'</div><div class="a-kv"><span>Collection attempt</span><b>'+esc(p.collectionState||'No active attempt')+' · '+p.attempts+' attempt(s)</b></div><div class="a-kv"><span>Linked transaction</span><b>'+esc(p.collectionTransactionId||'—')+'</b></div><p class="a-footer-note">A successful provider result updates this sample repayment record. This screen does not change the customer's BNPL eligibility, credit limit or any other purchase repayment.</p>',actions.join('')||'<button class="a-btn" data-action="close-modal">Close</button>');
+    modal('Repayment · '+p.id,'Purchase-level Pay Later ledger entry',alert('wallet-cards','This is a repayment entry for one purchase. Collection attempts and their provider results are simulated; no real salary deduction, debit or credit action occurs.','green')+'<div class="a-kv"><span>Customer</span><b>'+esc(p.customer)+' · '+esc(p.customerId)+'</b></div><div class="a-kv"><span>Purchase reference</span><b>'+esc(p.purchase)+'</b></div><div class="a-kv"><span>Order reference</span><b>'+esc(p.order)+'</b></div><div class="a-kv"><span>Amount due</span><b>'+fmt(p.amountDue)+'</b></div><div class="a-kv"><span>Amount paid</span><b>'+fmt(p.amountPaid)+'</b></div><div class="a-kv"><span>Outstanding</span><b>'+fmt(p.outstanding)+'</b></div><div class="a-kv"><span>Due date</span><b>'+D.date(p.due)+'</b></div><div class="a-kv"><span>Repayment state</span>'+status('repayment',p.status)+'</div><div class="a-kv"><span>Collection attempt</span><b>'+esc(p.collectionState||'No active attempt')+' · '+p.attempts+' attempt(s)</b></div><div class="a-kv"><span>Linked transaction</span><b>'+esc(p.collectionTransactionId||'—')+'</b></div><p class="a-footer-note">A successful provider result updates this sample repayment record. This screen does not change the customer BNPL eligibility, credit limit or any other purchase repayment.</p>',actions.join('')||'<button class="a-btn" data-action="close-modal">Close</button>');
   };
   const transactionModal=id=>{
     const t=get().transactions.find(x=>x.id===id);if(!t)return;
@@ -316,9 +316,111 @@
     else if(p[0]==='notification')notificationModal(id);
     else if(p[0]==='dispute')disputeModal(id);
   };
-  const act=token=>{
+  const handleTicketAction=(kind,id)=>{
+ const d=get(),t=d.tickets.find(x=>x.id===id),now=new Date().toISOString();
+ if(!t)return false;
+ const states={
+  'ticket-assign':()=>({assigned:session.name||'Platform Admin'}),
+  'ticket-start':()=>({status:'in_progress'}),
+  'ticket-wait-customer':()=>({status:'waiting_customer'}),
+  'ticket-wait-vendor':()=>({status:'waiting_vendor'}),
+  'ticket-wait-internal':()=>({status:'waiting_internal'}),
+  'ticket-escalate':()=>({status:'escalated',assigned:'Support Lead'}),
+  'ticket-resolve':()=>({status:'resolved'}),
+  'ticket-reopen':()=>({status:'open'})
+ };
+ if(states[kind]){
+  change('tickets',id,states[kind]());
+  logAudit(kind.replaceAll('ticket-','Ticket '),'Ticket',id,'Support state updated in local prototype.');
+  notify('Support ticket updated.');ticketModal(id);return true;
+ }
+ if(kind==='ticket-note'){
+  const body=document.getElementById('a-ticket-note')?.value.trim();
+  if(!body){notify('Write an internal note first.');ticketModal(id);return true}
+  change('tickets',id,{messages:[...t.messages,{by:'Internal note · '+(session.name||'Admin'),at:now,body}]});
+  logAudit('Support internal note added','Ticket',id,body.slice(0,120));
+  notify('Internal note added.');ticketModal(id);return true;
+ }
+ return false;
+};
+const handleRepaymentAction=(kind,id)=>{
+ const d=get(),p=d.repayments.find(x=>x.id===id),now=new Date().toISOString();
+ if(!p)return false;
+ if(kind==='repayment-collect'){
+  if(!['due','partial','failed','overdue'].includes(p.status)||p.outstanding<=0||p.collectionState==='initiated'){
+   notify('This repayment is not available for collection.');repaymentModal(id);return true;
+  }
+  const txId='TXN-'+Date.now();
+  const tx={id:txId,type:'repayment_collection',customer:p.customer,customerId:p.customerId,order:p.order,amount:p.outstanding,currency:'NGN',provider:'Sample gateway',providerRef:'gw_demo_'+p.id+'_'+(p.attempts+1),status:'pending',created:now,attempts:1,related:p.id};
+  change('repayments',id,{collectionState:'initiated',attempts:p.attempts+1,collectionTransactionId:txId});
+  D.write('transactions',[tx,...get().transactions]);
+  logAudit('Repayment collection initiated','Repayment',id,fmt(p.outstanding)+' · '+txId);
+  notify('Sample collection attempt initiated.');repaymentModal(id);return true;
+ }
+ if(kind==='repayment-provider-success'||kind==='repayment-provider-failure'){
+  if(p.collectionState!=='initiated'){notify('No collection attempt is awaiting provider confirmation.');repaymentModal(id);return true}
+  const success=kind==='repayment-provider-success';
+  if(success)change('repayments',id,{amountPaid:p.amountDue,outstanding:0,status:'paid',collectionState:'succeeded',paidAt:now});
+  else change('repayments',id,{collectionState:'failed',lastFailureAt:now});
+  const txId=p.collectionTransactionId;
+  D.write('transactions',get().transactions.map(x=>x.id===txId?Object.assign({},x,{status:success?'successful':'failed',providerResultAt:now}):x));
+  logAudit(success?'Repayment provider success simulated':'Repayment provider failure simulated','Repayment',id,success?fmt(p.outstanding):fmt(p.outstanding)+' remains outstanding');
+  notify(success?'Sample repayment marked paid.':'Collection failed; outstanding balance remains.');repaymentModal(id);return true;
+ }
+ return false;
+};
+const handleTransactionAction=(kind,id)=>{
+ const d=get(),t=d.transactions.find(x=>x.id===id),now=new Date().toISOString();
+ if(!t)return false;
+ if(kind==='transaction-retry'){
+  if(t.status!=='failed'||t.type==='refund'){notify('This transaction cannot be retried here.');transactionModal(id);return true}
+  change('transactions',id,{status:'retrying',attempts:t.attempts+1,providerRef:t.providerRef+'-R'+(t.attempts+1),retryStartedAt:now});
+  if(t.type==='repayment_collection'){
+   const p=d.repayments.find(x=>x.id===t.related);
+   if(p)change('repayments',p.id,{collectionState:'initiated',attempts:p.attempts+1,collectionTransactionId:t.id});
+  }
+  logAudit('Payment transaction retry initiated','Transaction',id,t.providerRef);
+  notify('New sample transaction attempt started.');transactionModal(id);return true;
+ }
+ if(kind==='transaction-provider-success'||kind==='transaction-provider-failure'){
+  if(!['pending','retrying'].includes(t.status)){notify('No transaction attempt is awaiting provider confirmation.');transactionModal(id);return true}
+  const success=kind==='transaction-provider-success';
+  change('transactions',id,{status:success?'successful':'failed',providerResultAt:now});
+  if(t.type==='repayment_collection'){
+   const p=d.repayments.find(x=>x.id===t.related);
+   if(p&&success)change('repayments',p.id,{amountPaid:p.amountDue,outstanding:0,status:'paid',collectionState:'succeeded',paidAt:now});
+   else if(p)change('repayments',p.id,{collectionState:'failed',lastFailureAt:now});
+  }
+  logAudit(success?'Payment provider success simulated':'Payment provider failure simulated','Transaction',id,fmt(t.amount)+' · '+t.related);
+  notify(success?'Sample provider success recorded.':'Sample provider failure recorded.');transactionModal(id);return true;
+ }
+ return false;
+};
+const handleNotificationAction=(kind,id)=>{
+ const d=get(),n=d.notifications.find(x=>x.id===id),now=new Date().toISOString();
+ if(!n)return false;
+ if(kind==='notification-retry'){
+  if(!['failed','queued'].includes(n.status)){notify('This notification is not available for retry.');notificationModal(id);return true}
+  change('notifications',id,{status:'retrying',attempts:n.attempts+1,lastAttempt:now});
+  logAudit('Notification retry initiated','Notification',id,n.channel+' · '+n.reference);
+  notify('Notification retry started in preview.');notificationModal(id);return true;
+ }
+ if(kind==='notification-delivered'||kind==='notification-failed'){
+  if(!['retrying','sent'].includes(n.status)){notify('No notification attempt is awaiting a delivery result.');notificationModal(id);return true}
+  const success=kind==='notification-delivered';
+  change('notifications',id,{status:success?'delivered':'failed',lastAttempt:now,providerResultAt:now});
+  logAudit(success?'Notification delivery simulated':'Notification delivery failure simulated','Notification',id,n.channel+' · '+n.reference);
+  notify(success?'Sample delivery confirmed.':'Sample delivery failed.');notificationModal(id);return true;
+ }
+ return false;
+};
+const act=token=>{
     const p=token.split(':'),kind=p[0],id=p.slice(1).join(':'),d=get();
     if(kind==='close-modal'){closeModal();return}
+    else if(handleTicketAction(kind,id)){}
+    else if(handleRepaymentAction(kind,id)){}
+    else if(handleTransactionAction(kind,id)){}
+    else if(handleNotificationAction(kind,id)){}
     else if(kind==='settlement-confirm'){confirmSettlementRelease(id)}
     else if(kind==='settlement-release'){
       const s=d.settlements.find(x=>x.id===id);
