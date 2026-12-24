@@ -96,4 +96,4 @@ A third, independent platform-operations workspace is available under `admin/`. 
 
 The admin prototype uses illustrative records stored in this browser only. Vendor approvals, customer restrictions, Pay Later decisions, dispute updates and configuration changes do not affect production. Sensitive identity/income files are not rendered in general admin views. Production authentication remains centralised, and RBAC plus tenant isolation must be enforced by backend/data-access controls rather than the interface alone.
 
-Open `admin/login.html` to inspect the admin experience. Demo access: `admin@example.com` / `WiePayAdmin123!`. The prototype assumes email/SMS provider interfaces for the pilot but does not require a live provider connection for this UI preview.
+Open `admin/login.html` to inspect the admin experience. The sign-in page starts with sample credentials filled in. Any non-empty username and password will open the local preview. The prototype assumes email/SMS provider interfaces for the pilot but does not require a live provider connection for this UI preview.
