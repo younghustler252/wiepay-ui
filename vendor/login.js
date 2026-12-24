@@ -9,7 +9,7 @@
     const data=Object.fromEntries(new FormData(form).entries());
     const email=String(data.email||'').trim(),password=String(data.password||'');
     if(!email||!password)return;
-    let storeName='Sample Vendor Store',vendorId='VND-DEMO';
+    let storeName='Northside Footwear',vendorId='VND-DEMO';
     try{const old=JSON.parse(localStorage.getItem(KEY)||'null');if(old&&old.storeName)storeName=old.storeName}catch{}
     localStorage.setItem(KEY,JSON.stringify({email,storeName,vendorId,signedInAt:new Date().toISOString()}));
     location.href=allowed.includes(next)?next:'index.html';
