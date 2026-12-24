@@ -65,10 +65,11 @@
     vendor:{pending:'Under review',more_info:'More info requested',active:'Active',suspended:'Suspended'},
     customer:{active:'Active',restricted:'Restricted',closed:'Closed'},
     order:{in_fulfilment:'In fulfilment',delivered:'Delivered',issue_reported:'Issue reported',cancelled:'Cancelled'},
+    group:{preparing:'Preparing',dispatched:'Dispatched',delivered:'Delivered',issue_reported:'Issue reported'},
     application:{pending:'Pending review',more_info:'More info requested',approved:'Approved',rejected:'Not approved'},
     settlement:{protection_period:'Protection period',eligible:'Eligible for review',dispute_hold:'Dispute hold',reconciliation_hold:'Reconciliation hold',settled:'Settled'},
     dispute:{open:'Open',reviewing:'Under review',resolved:'Resolved'}
   };
-  const statusClass=value=>({active:'green',approved:'green',delivered:'green',settled:'green',eligible:'green',pending:'orange',more_info:'orange',protection_period:'orange',in_fulfilment:'blue',reviewing:'blue',issue_reported:'red',restricted:'red',suspended:'red',rejected:'red',dispute_hold:'red',reconciliation_hold:'red',open:'orange',cancelled:'gray',resolved:'green'}[value]||'gray');
+  const statusClass=value=>({active:'green',approved:'green',delivered:'green',settled:'green',eligible:'green',pending:'orange',more_info:'orange',protection_period:'orange',in_fulfilment:'blue',preparing:'blue',dispatched:'blue',reviewing:'blue',issue_reported:'red',restricted:'red',suspended:'red',rejected:'red',dispute_hold:'red',reconciliation_hold:'red',open:'orange',cancelled:'gray',resolved:'green'}[value]||'gray');
   window.WPAdminData={KEY,SETTINGS,read,write,money,date,agoLabel,maps,statusClass,settings:()=>safeRead(SETTINGS,settingsDefault),saveSettings:value=>save(SETTINGS,value)};
 })();
