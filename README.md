@@ -78,3 +78,8 @@ Open `index.html` in a modern browser. No build step or backend is required. Pro
 ## Brand asset
 
 The prototype references the existing WiePay logo from the production repository's phone-login branch.
+
+
+### Quick demo sign-in
+
+The customer sign-in, registration and verification forms start with sample values filled in, including the sample verification code. The sign-in form is prefilled with the existing demo customer account so it can be used without typing. Customer sign-in still uses the local sample-account lookup in this prototype.
