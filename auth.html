@@ -50,8 +50,8 @@
     </div>
 
     <form id="login-form" class="auth-form" hidden>
-      <label>Email address<input name="email" type="email" autocomplete="email" placeholder="Enter your email address" required></label>
-      <label>Password<input name="password" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="6" required></label>
+      <label>Email address<input name="email" type="text" inputmode="email" autocomplete="email" value="ada@example.com" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" value="WiePay123!" required></label>
       <div class="auth-form-row">
         <label class="auth-check"><input type="checkbox" name="remember"> Remember me</label>
         <button type="button" class="auth-text-button" id="show-forgot">Forgot password?</button>
@@ -65,13 +65,13 @@
     <form id="register-form" class="auth-form" hidden>
       <div class="auth-form-intro"><span class="eyebrow">GET STARTED</span><h2>Create your account</h2><p>A few details to start your WiePay journey.</p></div>
       <div class="auth-two-col">
-        <label>First name<input name="firstName" autocomplete="given-name" placeholder="First name" required></label>
-        <label>Last name<input name="lastName" autocomplete="family-name" placeholder="Last name" required></label>
+        <label>First name<input name="firstName" autocomplete="given-name" value="Adaeze" required></label>
+        <label>Last name<input name="lastName" autocomplete="family-name" value="Okafor" required></label>
       </div>
-      <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
-      <label>Phone number<input name="phone" type="tel" autocomplete="tel" placeholder="+234 800 000 0000" required></label>
-      <label>Create password<input name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></label>
-      <label class="auth-check auth-terms"><input type="checkbox" required> I agree to the sample terms and privacy notice.</label>
+      <label>Email address<input name="email" type="email" autocomplete="email" value="new.customer@example.com" required></label>
+      <label>Phone number<input name="phone" type="tel" autocomplete="tel" value="+234 801 234 5678" required></label>
+      <label>Create password<input name="password" type="password" autocomplete="new-password" value="WiePay123!" required></label>
+      <label class="auth-check auth-terms"><input type="checkbox" required checked> I agree to the sample terms and privacy notice.</label>
       <p class="auth-error" id="register-error" role="alert"></p>
       <button class="auth-submit" type="submit">Create account <i data-lucide="arrow-right" aria-hidden="true"></i></button>
       <p class="auth-switch-copy">Already have an account? <button type="button" class="auth-text-button" data-auth-view="login">Sign in</button></p>
@@ -89,7 +89,7 @@
     <section id="verify-panel" class="auth-form" hidden>
       <div class="auth-form-intro"><span class="eyebrow">EMAIL VERIFICATION</span><h2>Verify your email</h2><p>Enter the sample verification code to complete registration.</p></div>
       <div class="demo-code"><span>YOUR DEMO CODE</span><b>123456</b></div>
-      <label>Verification code<input id="verification-code" inputmode="numeric" maxlength="6" placeholder="6-digit code" required></label>
+      <label>Verification code<input id="verification-code" inputmode="numeric" maxlength="6" value="123456" required></label>
       <p class="auth-error" id="verify-error" role="alert"></p>
       <button class="auth-submit" id="verify-button" type="button">Verify and continue <i data-lucide="arrow-right" aria-hidden="true"></i></button>
     </section>
