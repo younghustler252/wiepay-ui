@@ -112,3 +112,15 @@ These controls are browser-local simulations. They do not move money, submit rea
 
 - Settlement requests have distinct `eligible`, `release_initiated`, `release_failed` and `settled` states. A failed request can be reviewed and retried. An exact delivery-group dispute hold can return to eligibility review only after the dispute is resolved; reconciliation holds remain separate and are not cleared by this action.
 - The activity log records vendor decisions, customer account actions, Pay Later review decisions, dispute updates, payout events, return/refund transitions and product/inventory actions.
+
+
+### Support, repayment, transaction and notification operations
+
+The admin prototype includes four further operational areas:
+
+- **Customer support:** ticket ownership, internal notes, waiting states, escalation, resolution and reopening. Internal notes and status changes are local only; no customer or vendor message is sent.
+- **Repayment monitoring:** separate per-purchase repayment entries showing amount due, amount paid, outstanding balance, due date and states such as upcoming, due, paid, partial, failed, overdue, early, refunded and restricted. A sample collection attempt can be initiated for an outstanding due/partial/failed/overdue entry; only a simulated provider success changes the sample repayment balance.
+- **Payment transactions:** checkout, repayment-collection and refund transaction records with provider references, attempt counts, retries and simulated provider outcomes. Transaction status does not silently alter a settlement or another financial record. Repayment-collection transactions update their linked sample repayment only when a provider outcome is explicitly simulated.
+- **Notifications:** email/SMS delivery records with masked recipients, event reference, provider reference, attempts and queued/sent/delivered/failed/retrying states. Failed or queued items can be retried in the preview, followed by a simulated delivery result. Nothing is actually sent.
+
+All additional records and actions are browser-local sample data. They do not debit a customer, perform a salary deduction, collect or refund money, activate credit eligibility, transfer vendor funds, or deliver any communication. Production must connect each workflow to its owning backend domain and provider interface, preserve state transitions and idempotency, enforce role/tenant scope, and write server-side audit records.
