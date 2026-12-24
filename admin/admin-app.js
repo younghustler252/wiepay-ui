@@ -248,6 +248,51 @@
     actions.push('<button class="a-btn" data-action="product-stock-remove:'+id+'">− Remove stock</button>');
     modal('Product listing · '+p.id,'Catalogue moderation and inventory oversight',alert('package','Product approval and stock changes in this workspace are local preview actions. Production inventory must be protected against concurrent updates and overselling.','orange')+'<div class="a-kv"><span>Product</span><b>'+esc(p.name)+'</b></div><div class="a-kv"><span>Vendor / SKU</span><b>'+esc(p.vendor)+' · '+esc(p.sku)+'</b></div><div class="a-kv"><span>Category</span><b>'+esc(p.category)+'</b></div><div class="a-kv"><span>Price</span><b>'+fmt(p.price)+'</b></div><div class="a-kv"><span>Available stock</span><b>'+p.stock+'</b></div><div class="a-kv"><span>Listing status</span>'+status('product',p.status)+'</div><div class="a-kv"><span>Submitted</span><b>'+D.date(p.submitted)+'</b></div><p class="a-footer-note">'+esc(p.note)+'</p>',actions.join(''));
   };
+  const ticketModal=id=>{
+    const t=get().tickets.find(x=>x.id===id);if(!t)return;
+    const actions=[];
+    if(t.assigned!==(session.name||'Platform Admin'))actions.push('<button class="a-btn" data-action="ticket-assign:'+id+'">Assign to me</button>');
+    if(t.status==='open'||t.status==='waiting_customer'||t.status==='waiting_vendor'||t.status==='waiting_internal')actions.push('<button class="a-btn primary" data-action="ticket-start:'+id+'">Move to in progress</button>');
+    if(t.status!=='waiting_customer'&&t.status!=='resolved'&&t.status!=='closed')actions.push('<button class="a-btn" data-action="ticket-wait-customer:'+id+'">Wait for customer</button>');
+    if(t.status!=='waiting_vendor'&&t.status!=='resolved'&&t.status!=='closed')actions.push('<button class="a-btn" data-action="ticket-wait-vendor:'+id+'">Wait for vendor</button>');
+    if(t.status!=='waiting_internal'&&t.status!=='resolved'&&t.status!=='closed')actions.push('<button class="a-btn" data-action="ticket-wait-internal:'+id+'">Wait internally</button>');
+    if(t.status!=='escalated'&&t.status!=='resolved'&&t.status!=='closed')actions.push('<button class="a-btn warn" data-action="ticket-escalate:'+id+'">Escalate</button>');
+    if(t.status!=='resolved'&&t.status!=='closed')actions.push('<button class="a-btn soft" data-action="ticket-resolve:'+id+'">Resolve ticket</button>');
+    if(t.status==='resolved'||t.status==='closed')actions.push('<button class="a-btn" data-action="ticket-reopen:'+id+'">Reopen ticket</button>');
+    const messages=t.messages.map(m=>'<div class="a-ticket-message"><div><b>'+esc(m.by)+'</b><small>'+stamp(m.at)+'</small></div><p>'+esc(m.body)+'</p></div>').join('');
+    modal('Support ticket · '+t.id,t.subject,alert('message-circle','This case thread is sample data. Adding a note is internal to this prototype and does not send an external message.','green')+'<div class="a-kv"><span>Customer</span><b>'+esc(t.customer)+' · '+esc(t.customerId)+'</b></div><div class="a-kv"><span>Category / priority</span><b>'+esc(t.category)+' · '+esc(t.priority)+'</b></div><div class="a-kv"><span>Assigned to</span><b>'+esc(t.assigned)+'</b></div><div class="a-kv"><span>Linked order / group</span><b>'+esc(t.order||'—')+' · '+esc(t.group||'—')+'</b></div><div class="a-kv"><span>Status</span>'+status('ticket',t.status)+'</div><div class="a-ticket-thread">'+messages+'</div><label class="a-field" style="margin-top:14px">Add internal note<textarea id="a-ticket-note" placeholder="Write an internal note for the support team..."></textarea></label><div class="a-form-actions"><button class="a-btn soft" data-action="ticket-note:'+id+'">Add internal note</button></div><p class="a-footer-note">Use status changes to coordinate customer/vendor follow-up. The matching communication should be sent through the configured support/notification workflow, not from this local preview.</p>',actions.join('')||'<button class="a-btn" data-action="close-modal">Close</button>');
+  };
+  const repaymentModal=id=>{
+    const p=get().repayments.find(x=>x.id===id);if(!p)return;
+    const canStart=['due','partial','failed','overdue'].includes(p.status)&&p.collectionState!=='initiated'&&p.outstanding>0;
+    const actions=[];
+    if(canStart)actions.push('<button class="a-btn primary" data-action="repayment-collect:'+id+'">Initiate sample collection</button>');
+    if(p.collectionState==='initiated'){
+      actions.push('<button class="a-btn soft" data-action="repayment-provider-success:'+id+'">Simulate provider success</button>');
+      actions.push('<button class="a-btn warn" data-action="repayment-provider-failure:'+id+'">Simulate provider failure</button>');
+    }
+    modal('Repayment · '+p.id,'Purchase-level Pay Later ledger entry',alert('wallet-cards','This is a repayment entry for one purchase. Collection attempts and their provider results are simulated; no real salary deduction, debit or credit action occurs.','green')+'<div class="a-kv"><span>Customer</span><b>'+esc(p.customer)+' · '+esc(p.customerId)+'</b></div><div class="a-kv"><span>Purchase reference</span><b>'+esc(p.purchase)+'</b></div><div class="a-kv"><span>Order reference</span><b>'+esc(p.order)+'</b></div><div class="a-kv"><span>Amount due</span><b>'+fmt(p.amountDue)+'</b></div><div class="a-kv"><span>Amount paid</span><b>'+fmt(p.amountPaid)+'</b></div><div class="a-kv"><span>Outstanding</span><b>'+fmt(p.outstanding)+'</b></div><div class="a-kv"><span>Due date</span><b>'+D.date(p.due)+'</b></div><div class="a-kv"><span>Repayment state</span>'+status('repayment',p.status)+'</div><div class="a-kv"><span>Collection attempt</span><b>'+esc(p.collectionState||'No active attempt')+' · '+p.attempts+' attempt(s)</b></div><div class="a-kv"><span>Linked transaction</span><b>'+esc(p.collectionTransactionId||'—')+'</b></div><p class="a-footer-note">A successful provider result updates this sample repayment record. This screen does not change the customer's BNPL eligibility, credit limit or any other purchase repayment.</p>',actions.join('')||'<button class="a-btn" data-action="close-modal">Close</button>');
+  };
+  const transactionModal=id=>{
+    const t=get().transactions.find(x=>x.id===id);if(!t)return;
+    const actions=[];
+    if(t.status==='failed'&&t.type!=='refund')actions.push('<button class="a-btn primary" data-action="transaction-retry:'+id+'">Retry transaction</button>');
+    if(t.status==='pending'||t.status==='retrying'){
+      actions.push('<button class="a-btn soft" data-action="transaction-provider-success:'+id+'">Simulate provider success</button>');
+      actions.push('<button class="a-btn warn" data-action="transaction-provider-failure:'+id+'">Simulate provider failure</button>');
+    }
+    modal('Payment transaction · '+t.id,'Payment integration record · local preview only',alert('credit-card','Transaction outcomes are separate from delivery, repayment, return and settlement records. Provider results here do not silently mutate another financial domain.','orange')+'<div class="a-kv"><span>Type</span><b>'+esc(t.type.replaceAll('_',' '))+'</b></div><div class="a-kv"><span>Customer</span><b>'+esc(t.customer)+' · '+esc(t.customerId)+'</b></div><div class="a-kv"><span>Order</span><b>'+esc(t.order||'—')+'</b></div><div class="a-kv"><span>Amount</span><b>'+fmt(t.amount)+' '+esc(t.currency)+'</b></div><div class="a-kv"><span>Provider</span><b>'+esc(t.provider)+'</b></div><div class="a-kv"><span>Provider reference</span><b>'+esc(t.providerRef)+'</b></div><div class="a-kv"><span>Related record</span><b>'+esc(t.related)+'</b></div><div class="a-kv"><span>Attempts</span><b>'+t.attempts+'</b></div><div class="a-kv"><span>Current result</span>'+status('transaction',t.status)+'</div><div class="a-kv"><span>Created</span><b>'+stamp(t.created)+'</b></div><p class="a-footer-note">Retrying a failed sample transaction creates a new pending attempt. Only the separately simulated provider success/failure control changes its result. Refund-type transactions are read-only here and are managed from the return workflow.</p>',actions.join('')||'<button class="a-btn" data-action="close-modal">Close</button>');
+  };
+  const notificationModal=id=>{
+    const n=get().notifications.find(x=>x.id===id);if(!n)return;
+    const actions=[];
+    if(n.status==='failed'||n.status==='queued')actions.push('<button class="a-btn primary" data-action="notification-retry:'+id+'">Retry notification</button>');
+    if(n.status==='retrying'||n.status==='sent'){
+      actions.push('<button class="a-btn soft" data-action="notification-delivered:'+id+'">Simulate delivery success</button>');
+      actions.push('<button class="a-btn warn" data-action="notification-failed:'+id+'">Simulate delivery failure</button>');
+    }
+    modal('Notification · '+n.id,'Email/SMS delivery record · local preview only',alert('mail','The retry and delivery buttons are simulations. Nothing is sent to the displayed recipient from this prototype.','green')+'<div class="a-kv"><span>Channel / event</span><b>'+esc(n.channel)+' · '+esc(n.event)+'</b></div><div class="a-kv"><span>Recipient</span><b>'+esc(n.recipient)+'</b></div><div class="a-kv"><span>Linked record</span><b>'+esc(n.reference)+'</b></div><div class="a-kv"><span>Provider</span><b>'+esc(n.provider)+'</b></div><div class="a-kv"><span>Provider reference</span><b>'+esc(n.providerRef)+'</b></div><div class="a-kv"><span>Attempts</span><b>'+n.attempts+'</b></div><div class="a-kv"><span>Delivery state</span>'+status('notification',n.status)+'</div><div class="a-kv"><span>Last attempt</span><b>'+stamp(n.lastAttempt||n.created)+'</b></div><div class="a-card" style="margin-top:13px;padding:14px;box-shadow:none"><b style="font-size:12px;color:var(--a-navy)">Message preview</b><p style="font-size:12px;color:var(--a-muted);line-height:1.7;margin:7px 0 0">'+esc(n.message)+'</p></div><p class="a-footer-note">Production delivery relies on the configured email/SMS provider interfaces, acceptance results, delivery receipts and retry semantics.</p>',actions.join('')||'<button class="a-btn" data-action="close-modal">Close</button>');
+  };
   const disputeModal=id=>{
     const x=get().disputes.find(v=>v.id===id);if(!x)return;
     const timeline=x.events.map((e,i)=>'<div class="a-timeline-row '+(e[1]?'done':'')+'"><span class="a-timeline-dot"></span><div><b>'+esc(e[0])+'</b><small>'+stamp(e[1])+'</small></div></div>').join('');
@@ -265,6 +310,10 @@
     else if(p[0]==='settlement')settlementModal(id);
     else if(p[0]==='return')returnModal(id);
     else if(p[0]==='product')productModal(id);
+    else if(p[0]==='ticket')ticketModal(id);
+    else if(p[0]==='repayment')repaymentModal(id);
+    else if(p[0]==='transaction')transactionModal(id);
+    else if(p[0]==='notification')notificationModal(id);
     else if(p[0]==='dispute')disputeModal(id);
   };
   const act=token=>{
